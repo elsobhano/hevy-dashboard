@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health & Training Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.75rem; }
+  h2 { margin: 28px 0 14px; font-size: 1.15rem; color: #e2e8f0; }
+  h3 { margin: 0; font-size: 1rem; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi-lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .grid-routines { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .badge { background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding-top: 12px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 28px; }
+  .bar-val { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  .bar-track { flex: 1; width: 100%; max-width: 38px; background: #0f172a; border-radius: 6px; display: flex; align-items: flex-end; overflow: hidden; }
+  .bar-fill { width: 100%; border-radius: 6px 6px 0 0; transition: height 0.3s; }
+  .bar-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+  .ex-list { list-style: none; padding: 0; margin: 0; }
+  .ex-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #263348; font-size: 0.88rem; }
+  .ex-list li:last-child { border-bottom: none; }
+  .pill { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .goal-item { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
+  .goal-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🏋️ Health &amp; Training Dashboard</h1>
+      <div class="muted">Hevy Workouts + iPhone Apple Health Steps · Next 4-Week Review: 2026-12-25</div>
+    </div>
+    <div class="muted">Updated 2026-11-27 17:08 UTC</div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-lbl">Latest Steps (2026-11-27)</div>
+      <div class="kpi-val" style="color:var(--accent);">5,102</div>
+      <div class="kpi-sub">7-day avg: 5,102 / goal 8,000</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Workouts (Last 6 Wks)</div>
+      <div class="kpi-val">14</div>
+      <div class="kpi-sub">2.3 / week (target: 4–5/wk)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Avg Session Length</div>
+      <div class="kpi-val">1h 26m</div>
+      <div class="kpi-sub">Target: 60–75 min</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Total Sets (Last 6 Wks)</div>
+      <div class="kpi-val">214</div>
+      <div class="kpi-sub">5 active routines</div>
+    </div>
+  </section>
+
+  <h2>Trends</h2>
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h3>Workouts per Week (Last 8 Weeks)</h3>
+        <span class="badge">Target: 4–5/wk</span>
+      </div>
+      <div class="chart">
+        <div class="bar-col">
+          <div class="bar-val">4</div>
+          <div class="bar-track"><div class="bar-fill" style="height:80%;background:#22c55e;"></div></div>
+          <div class="bar-lbl">W41</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">3</div>
+          <div class="bar-track"><div class="bar-fill" style="height:60%;background:#eab308;"></div></div>
+          <div class="bar-lbl">W42</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">1</div>
+          <div class="bar-track"><div class="bar-fill" style="height:20%;background:#64748b;"></div></div>
+          <div class="bar-lbl">W43</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">3</div>
+          <div class="bar-track"><div class="bar-fill" style="height:60%;background:#eab308;"></div></div>
+          <div class="bar-lbl">W44</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">4</div>
+          <div class="bar-track"><div class="bar-fill" style="height:80%;background:#22c55e;"></div></div>
+          <div class="bar-lbl">W45</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">0</div>
+          <div class="bar-track"><div class="bar-fill" style="height:0%;background:#64748b;"></div></div>
+          <div class="bar-lbl">W46</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">3</div>
+          <div class="bar-track"><div class="bar-fill" style="height:60%;background:#eab308;"></div></div>
+          <div class="bar-lbl">W47</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">1</div>
+          <div class="bar-track"><div class="bar-fill" style="height:20%;background:#64748b;"></div></div>
+          <div class="bar-lbl">W48</div>
+        </div></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Daily Steps (Apple Health)</h3>
+        <span class="badge">Goal: 8,000/day</span>
+      </div>
+      <div class="chart">
+        <div class="bar-col">
+          <div class="bar-val">5,102</div>
+          <div class="bar-track"><div class="bar-fill" style="height:64%;background:#38bdf8;"></div></div>
+          <div class="bar-lbl">11-27</div>
+        </div></div>
+    </div>
+  </section>
+
+  <h2>Current Focus Targets</h2>
+  <section class="card">
+    <div class="goals">
+      <div class="goal-item"><strong>Lat Pulldown (Upper 1 #1)</strong>1 warm-up + 3×6–10 @ 50 kg → bump to 55 kg at 3×10</div>
+      <div class="goal-item"><strong>Pull Ups (Upper 2 #1)</strong>Push past 3×12 or add +2.5–5 kg for 6–10 reps</div>
+      <div class="goal-item"><strong>Forearms (2×/week)</strong>Wrist Curls on Upper 2 + Flexor/Extensor superset on Arms (15–20 reps)</div>
+      <div class="goal-item"><strong>Glutes &amp; Upper Back</strong>Hip Thrust on Lower 2 + Chest Supported Incline Row on Upper 1</div>
+    </div>
+  </section>
+
+  <h2>Your 5-Day Split (5 Routines)</h2>
+  <section class="grid-routines">
+    
+        <div class="card">
+          <div class="card-head">
+            <h3>Arms (Biceps &amp; Triceps)</h3>
+            <span class="badge">8 ex · 24 sets</span>
+          </div>
+          <ul class="ex-list"><li><span>Bicep Curl (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Overhead Triceps Extension (Cable)</span><span class='pill'>3 sets</span></li><li><span>Hammer Curl (Dumbbell)</span><span class='pill'>3 sets</span></li><li><span>Triceps Rope Pushdown</span><span class='pill'>3 sets</span></li><li><span>Preacher Curl (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Triceps Dip</span><span class='pill'>3 sets</span></li><li><span>Seated Palms Up Wrist Curl</span><span class='pill'>3 sets</span></li><li><span>Reverse Wrist Curl (Dumbbell)</span><span class='pill'>3 sets</span></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Upper 1</h3>
+            <span class="badge">8 ex · 25 sets</span>
+          </div>
+          <ul class="ex-list"><li><span>Lat Pulldown (Cable)</span><span class='pill'>4 sets</span></li><li><span>Chest Press (Machine)</span><span class='pill'>3 sets</span></li><li><span>Shoulder Press (Dumbbell)</span><span class='pill'>3 sets</span></li><li><span>Chest Supported Incline Row (Dumbbell)</span><span class='pill'>3 sets</span></li><li><span>Chest Fly (Machine)</span><span class='pill'>3 sets</span></li><li><span>Lateral Raise (Cable)</span><span class='pill'>3 sets</span></li><li><span>Crunch (Weighted)</span><span class='pill'>3 sets</span></li><li><span>Flutter Kicks</span><span class='pill'>3 sets</span></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Lower 1 (Quad Focused )</h3>
+            <span class="badge">6 ex · 18 sets</span>
+          </div>
+          <ul class="ex-list"><li><span>Squat (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Romanian Deadlift (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Walking Lunge (Dumbbell)</span><span class='pill'>3 sets</span></li><li><span>Leg Extension (Machine)</span><span class='pill'>3 sets</span></li><li><span>Calf Extension (Machine)</span><span class='pill'>3 sets</span></li><li><span>Crunch (Weighted)</span><span class='pill'>3 sets</span></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Upper 2</h3>
+            <span class="badge">7 ex · 21 sets</span>
+          </div>
+          <ul class="ex-list"><li><span>Pull Up</span><span class='pill'>3 sets</span></li><li><span>Incline Bench Press (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Cable Fly Crossovers</span><span class='pill'>3 sets</span></li><li><span>Seated Cable Row - Bar Grip</span><span class='pill'>3 sets</span></li><li><span>Rear Delt Reverse Fly (Cable)</span><span class='pill'>3 sets</span></li><li><span>Lateral Raise (Dumbbell)</span><span class='pill'>3 sets</span></li><li><span>Behind the Back Wrist Curl (Barbell)</span><span class='pill'>3 sets</span></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Lower 2 (Glute Focused)</h3>
+            <span class="badge">5 ex · 16 sets</span>
+          </div>
+          <ul class="ex-list"><li><span>Deadlift (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Hip Thrust (Barbell)</span><span class='pill'>3 sets</span></li><li><span>Leg Press Horizontal (Machine)</span><span class='pill'>3 sets</span></li><li><span>Seated Leg Curl (Machine)</span><span class='pill'>3 sets</span></li><li><span>Crunch (Weighted)</span><span class='pill'>4 sets</span></li></ul>
+        </div>
+  </section>
+
+  <h2>Recent Workouts</h2>
+  <section class="card" style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>Date</th><th>Workout</th><th>Duration</th><th>Exercises</th><th>Sets</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-11-24</td>
+          <td><strong>Lower 2 (Glute Focused)</strong></td>
+          <td>1h 15m</td>
+          <td>4</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>2026-11-22</td>
+          <td><strong>Upper 1</strong></td>
+          <td>1h 36m</td>
+          <td>5</td>
+          <td>16</td>
+        </tr>
+        <tr>
+          <td>2026-11-19</td>
+          <td><strong>Lower 1 (Quad Focused )</strong></td>
+          <td>1h 08m</td>
+          <td>4</td>
+          <td>12</td>
+        </tr>
+        <tr>
+          <td>2026-11-17</td>
+          <td><strong>Evening workout 🏋️</strong></td>
+          <td>1h 31m</td>
+          <td>5</td>
+          <td>15</td>
+        </tr>
+        <tr>
+          <td>2026-11-07</td>
+          <td><strong>Upper 2</strong></td>
+          <td>1h 53m</td>
+          <td>5</td>
+          <td>15</td>
+        </tr>
+        <tr>
+          <td>2026-11-05</td>
+          <td><strong>Evening workout 🏋️</strong></td>
+          <td>1h 28m</td>
+          <td>5</td>
+          <td>16</td>
+        </tr>
+        <tr>
+          <td>2026-11-04</td>
+          <td><strong>Upper 1</strong></td>
+          <td>1h 17m</td>
+          <td>5</td>
+          <td>16</td>
+        </tr>
+        <tr>
+          <td>2026-11-02</td>
+          <td><strong>Lower 2 (Glute Focused)</strong></td>
+          <td>1h 13m</td>
+          <td>4</td>
+          <td>13</td>
+        </tr>
+        <tr>
+          <td>2026-10-31</td>
+          <td><strong>Upper 2</strong></td>
+          <td>1h 19m</td>
+          <td>6</td>
+          <td>18</td>
+        </tr>
+        <tr>
+          <td>2026-10-28</td>
+          <td><strong>Upper 1</strong></td>
+          <td>1h 43m</td>
+          <td>5</td>
+          <td>16</td>
+        </tr>
+        <tr>
+          <td>2026-10-26</td>
+          <td><strong>Evening workout 🏋️</strong></td>
+          <td>1h 21m</td>
+          <td>6</td>
+          <td>19</td>
+        </tr>
+        <tr>
+          <td>2026-10-24</td>
+          <td><strong>Lower 1 (Quad Focused )</strong></td>
+          <td>1h 16m</td>
+          <td>3</td>
+          <td>9</td>
+        </tr></tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>
