@@ -7,6 +7,7 @@
     "mode": "variants",
     "serving_size_g": 25,
     "target_unit_price": 0.55,
+    "alert_drop_pct": 15,
     "target_unit_label": "serving",
     "notes": "20g protein (10g whey + 10g collagen) per 25g scoop"
   },
@@ -19,6 +20,7 @@
     "serving_size_g": 30,
     "exclude_substrings": ["+Collagen", "Collagen"],
     "target_unit_price": 0.65,
+    "alert_drop_pct": 15,
     "target_unit_label": "serving",
     "notes": "Pure Impact Whey (excludes +Collagen variants; up to 23g protein per scoop)"
   }
