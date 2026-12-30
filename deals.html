@@ -36,9 +36,10 @@
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .badge { background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
   .pill { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+  .table-scroll { max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }
-  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; position: sticky; top: 0; background: var(--card); z-index: 1; }
 </style>
 </head>
 <body>
@@ -52,7 +53,7 @@
       <h1>🛒 UK Deals &amp; Pack-Size Value Tracker</h1>
       <div class="muted">Checked every 4 hours via GitHub Actions · Telegram alerts on target drops</div>
     </div>
-    <div class="muted">Updated 2026-12-30 18:53 UTC</div>
+    <div class="muted">Updated 2026-12-30 18:58 UTC</div>
   </header>
 
   <section class="kpis">
@@ -83,12 +84,12 @@
                 Best: <strong style="color:var(--green);">£0.64/serving</strong> (Chocolate) ·
                 30d Avg: £0.64/serving ·
                 Tracked Low: £0.64/serving ·
-                Checked 2026-12-30 18:53 UTC
+                Checked 2026-12-30 18:58 UTC
               </div>
-              <div style="overflow-x:auto;">
+              <div class="table-scroll">
                 <table>
                   <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>£/Srv</th><th>£/kg</th></tr></thead>
-                  <tbody><tr><td>345 g (15 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Unflavoured, Chocolate (+1 more) <span class='pill'>#17725539</span></td><td><strong>£13.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.90</td><td>£39.10</td></tr><tr><td>750 g (30 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla, Strawberry Cream <span class='pill'>#17725541</span></td><td><strong>£21.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.73</td><td>£29.32</td></tr><tr><td>2.25 kg (90 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate, Vanilla (+2 more) <span class='pill'>#17764388</span></td><td><strong>£60.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.68</td><td>£27.11</td></tr><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.75 kg (150 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate <span class='pill'>#17737112</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.64</td><td>£25.73</td></tr></tbody>
+                  <tbody><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.75 kg (150 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate <span class='pill'>#17737112</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.64</td><td>£25.73</td></tr><tr><td>2.25 kg (90 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate, Vanilla (+2 more) <span class='pill'>#17764388</span></td><td><strong>£60.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.68</td><td>£27.11</td></tr><tr><td>750 g (30 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla, Strawberry Cream <span class='pill'>#17725541</span></td><td><strong>£21.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.73</td><td>£29.32</td></tr><tr><td>345 g (15 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Unflavoured, Chocolate (+1 more) <span class='pill'>#17725539</span></td><td><strong>£13.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.90</td><td>£39.10</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -99,17 +100,23 @@
               </div>
               <div class="muted" style="margin-bottom:12px;">
                 Best: <strong style="color:var(--green);">£0.80/serving</strong> (White Coconut Truffle (Milkshake)) ·
-                30d Avg: £0.74/serving ·
+                30d Avg: £0.75/serving ·
                 Tracked Low: £0.64/serving ·
-                Checked 2026-12-30 18:53 UTC
+                Checked 2026-12-30 18:58 UTC
               </div>
-              <div style="overflow-x:auto;">
+              <div class="table-scroll">
                 <table>
                   <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>£/Srv</th><th>£/kg</th></tr></thead>
-                  <tbody><tr><td>465 g (15 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla (+Fibre), Strawberry (+Fibre) <span class='pill'>#18084636</span></td><td><strong>£14.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.97</td><td>£31.16</td></tr><tr><td>500 g (16 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate Brownie <span class='pill'>#13442846</span></td><td><strong>£17.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.12</td><td>£35.98</td></tr><tr><td>840 g (30 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Milk Tea, Yoghurt (+4 more) <span class='pill'>#17712132</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.00</td><td>£35.70</td></tr><tr><td>960 g (32 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#15644753</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.94</td><td>£31.24</td></tr><tr><td>2 kg (62 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Mars® <span class='pill'>#18062363</span></td><td><strong>£61.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.99</td><td>£30.75</td></tr><tr><td>1.92 kg (64 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#16570959</span></td><td><strong>£52.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.83</td><td>£27.60</td></tr><tr><td>2.7 kg (90 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Cookie Crumble (Milkshake), Vanilla Ice Cream (Milkshake) (+1 more) <span class='pill'>#17787091</span></td><td><strong>£72.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.81</td><td>£27.03</td></tr><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.6 kg (120 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>White Coconut Truffle (Milkshake), White Chocolate Swirl (Milkshake) (+1 more) <span class='pill'>#17927954</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.80</td><td>£26.80</td></tr></tbody>
+                  <tbody><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.6 kg (120 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>White Coconut Truffle (Milkshake), White Chocolate Swirl (Milkshake) (+1 more) <span class='pill'>#17927954</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.80</td><td>£26.80</td></tr><tr><td>2.7 kg (90 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Cookie Crumble (Milkshake), Vanilla Ice Cream (Milkshake) (+1 more) <span class='pill'>#17787091</span></td><td><strong>£72.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.81</td><td>£27.03</td></tr><tr><td>1.92 kg (64 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#16570959</span></td><td><strong>£52.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.83</td><td>£27.60</td></tr><tr><td>960 g (32 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#15644753</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.94</td><td>£31.24</td></tr><tr><td>465 g (15 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Vanilla (+Fibre), Strawberry (+Fibre) <span class='pill'>#18084636</span></td><td><strong>£14.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.97</td><td>£31.16</td></tr><tr><td>2 kg (62 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Mars® <span class='pill'>#18062363</span></td><td><strong>£61.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.99</td><td>£30.75</td></tr><tr><td>840 g (30 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Milk Tea, Yoghurt (+4 more) <span class='pill'>#17712132</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.00</td><td>£35.70</td></tr><tr><td>500 g (16 srv)</td><td style='font-size:0.84rem;color:#cbd5e1;'>Chocolate Brownie <span class='pill'>#13442846</span></td><td><strong>£17.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.12</td><td>£35.98</td></tr></tbody>
                 </table>
               </div>
             </div>
 </div>
+<script>
+  // Default each product table to the bottom (showing the last 5 rows); scroll up to see better deals
+  document.querySelectorAll('.table-scroll').forEach(el => {
+    el.scrollTop = el.scrollHeight;
+  });
+</script>
 </body>
 </html>

@@ -48,9 +48,10 @@
   .ex-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #263348; font-size: 0.88rem; }
   .ex-list li:last-child { border-bottom: none; }
   .pill { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+  .table-scroll { max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }
-  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; position: sticky; top: 0; background: var(--card); z-index: 1; }
   .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
   .goal-item { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
   .goal-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
@@ -67,7 +68,7 @@
       <h1>🏋️ Health &amp; Training Dashboard</h1>
       <div class="muted">Hevy Workouts + iPhone Apple Health Steps · Auto-updated daily via GitHub Actions</div>
     </div>
-    <div class="muted">Updated 2026-12-30 18:53 UTC</div>
+    <div class="muted">Updated 2026-12-30 18:58 UTC</div>
   </header>
 
   <section class="kpis">
