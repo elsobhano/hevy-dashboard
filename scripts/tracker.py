@@ -366,14 +366,18 @@ def main() -> None:
                 entry["last_error"] = None
 
                 samples = entry.setdefault("samples", [])
+                prev_low = min((s["price"] for s in samples), default=None)
                 samples.append({"ts": now_iso, "price": round(tracked_metric, 3), "pack_price": best["price"]})
                 entry["samples"] = samples[-MAX_SAMPLES:]
 
                 vals = [s["price"] for s in entry["samples"]]
                 avg_val = round(sum(vals) / len(vals), 3)
                 low_val = round(min(vals), 3)
+                pct_vs_avg = round(((tracked_metric - avg_val) / avg_val) * 100, 1) if avg_val > 0 else 0.0
                 entry["rolling_avg"] = avg_val
                 entry["all_time_low"] = low_val
+                entry["pct_vs_avg"] = pct_vs_avg
+                drop_pct = item.get("alert_drop_pct")
 
                 print(
                     f"[OK] {name}: {len(tiers)} pack sizes | Best: {best['label']} @ "
@@ -381,30 +385,38 @@ def main() -> None:
                     f"{currency}{best['price_per_kg']:.2f}/kg)"
                 )
 
-                # Alert logic with anti-spam lock
-                if target is not None:
-                    if tracked_metric <= target:
-                        prev_alert = entry.get("alerted_price")
-                        if prev_alert is None or tracked_metric < prev_alert:
-                            tier_lines = "\n".join(
-                                f"• {t['label']} ({t.get('flavour', '')}): <b>{currency}{t['price']:.2f}</b> "
-                                f"({currency}{t['price_per_serving']:.2f}/srv · {currency}{t['price_per_kg']:.2f}/kg)"
-                                for t in tiers
-                                if t["price_per_serving"] and t["price_per_kg"]
-                            )
-                            msg = (
-                                f"🔥 <b>DEAL ALERT: {name}</b>\n"
-                                f"Best value: <b>{currency}{tracked_metric:.2f}/{unit_label}</b> "
-                                f"(Target: {currency}{target:.2f}/{unit_label})\n"
-                                f"Best pack: {best['label']} @ <b>{currency}{best['price']:.2f}</b>\n"
-                                f"30d Avg: {currency}{avg_val:.2f}/{unit_label} | Low: {currency}{low_val:.2f}/{unit_label}\n\n"
-                                f"<b>Available sizes:</b>\n{tier_lines}\n\n"
-                                f"<a href=\"{url}\">Open Store Page</a>"
-                            )
-                            if send_telegram_alert(msg):
-                                entry["alerted_price"] = round(tracked_metric, 3)
-                    else:
-                        entry["alerted_price"] = None
+                # Alert logic: target hit OR >= alert_drop_pct below 30d avg OR new tracked low (after >=6 samples)
+                reasons = []
+                if target is not None and tracked_metric <= target:
+                    reasons.append(f"🎯 Below target ({currency}{target:.2f}/{unit_label})")
+                if len(vals) >= 6 and drop_pct and avg_val > 0 and tracked_metric <= avg_val * (1 - drop_pct / 100.0):
+                    reasons.append(f"📉 {abs(pct_vs_avg):.1f}% below 30d avg")
+                if len(vals) >= 6 and prev_low is not None and tracked_metric < prev_low:
+                    reasons.append(f"🏷️ New 30d low (was {currency}{prev_low:.2f})")
+
+                if reasons:
+                    prev_alert = entry.get("alerted_price")
+                    if prev_alert is None or tracked_metric < prev_alert:
+                        tier_lines = "\n".join(
+                            f"• {t['label']} ({t.get('flavour', '')}): <b>{currency}{t['price']:.2f}</b> "
+                            f"({currency}{t['price_per_serving']:.2f}/srv · {currency}{t['price_per_kg']:.2f}/kg)"
+                            for t in tiers
+                            if t["price_per_serving"] and t["price_per_kg"]
+                        )
+                        msg = (
+                            f"🔥 <b>DEAL ALERT: {name}</b>\n"
+                            f"{' · '.join(reasons)}\n"
+                            f"Best value: <b>{currency}{tracked_metric:.2f}/{unit_label}</b>\n"
+                            f"Best pack: {best['label']} ({best.get('flavour', '')}) @ <b>{currency}{best['price']:.2f}</b>\n"
+                            f"30d Avg: {currency}{avg_val:.2f}/{unit_label} | Low: {currency}{low_val:.2f}/{unit_label}\n\n"
+                            f"<b>Available sizes:</b>\n{tier_lines}\n\n"
+                            f"<a href=\"{url}\">Open Store Page</a> · "
+                            f"<a href=\"https://elsobhano.github.io/hevy-dashboard/deals.html\">Deals Dashboard</a>"
+                        )
+                        if send_telegram_alert(msg):
+                            entry["alerted_price"] = round(tracked_metric, 3)
+                else:
+                    entry["alerted_price"] = None
 
             else:
                 price, source = extract_single_price(soup, item.get("css_selector"))
