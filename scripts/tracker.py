@@ -448,7 +448,7 @@ def main() -> None:
             "✅ <b>UK Deals Tracker — Test Alert</b>\n"
             "Your Telegram bot is connected! Current best values:\n\n"
             + "\n".join(lines)
-            + "\n\n<a href=\"https://elsobhano.github.io/hevy-dashboard/\">Open Dashboard</a>"
+            + "\n\n<a href=\"https://elsobhano.github.io/hevy-dashboard/deals.html\">Open Deals Page</a>"
         )
         ok = send_telegram_alert(msg)
         print(f"Test Telegram alert sent: {ok}")
