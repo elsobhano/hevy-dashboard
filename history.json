@@ -13,6 +13,11 @@
         "ts": "2026-12-30T18:34:30Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:41:16Z",
+        "price": 0.643,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -69,7 +74,7 @@
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2026-12-30T18:34:30Z",
+    "last_checked": "2026-12-30T18:41:16Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643
@@ -88,6 +93,11 @@
         "ts": "2026-12-30T18:34:30Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:41:16Z",
+        "price": 0.804,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -95,13 +105,13 @@
     "mode": "variants",
     "variants": [
       {
-        "label": "360 g (15 srv)",
-        "weight_kg": 0.36,
+        "label": "465 g (15 srv)",
+        "weight_kg": 0.465,
         "servings": 15,
-        "price": 13.49,
-        "price_per_serving": 0.8993,
-        "price_per_kg": 37.47,
-        "sample_name": "Impact Whey Protein Powder 360g - 15servings Strawberry Cream (+Collagen)"
+        "price": 14.49,
+        "price_per_serving": 0.966,
+        "price_per_kg": 31.16,
+        "sample_name": "Impact Whey Protein Powder 465g - 15servings Vanilla (+Fibre)"
       },
       {
         "label": "500 g (16 srv)",
@@ -113,13 +123,13 @@
         "sample_name": "Impact Whey Protein Powder 500g - 16servings Chocolate Brownie"
       },
       {
-        "label": "720 g (30 srv)",
-        "weight_kg": 0.72,
+        "label": "840 g (30 srv)",
+        "weight_kg": 0.84,
         "servings": 30,
-        "price": 21.99,
-        "price_per_serving": 0.733,
-        "price_per_kg": 30.54,
-        "sample_name": "Impact Whey Protein Powder 720g - 30servings Strawberry Cream (+Collagen)"
+        "price": 29.99,
+        "price_per_serving": 0.9997,
+        "price_per_kg": 35.7,
+        "sample_name": "Impact Whey Protein Powder 840g - 30servings Milk Tea"
       },
       {
         "label": "960 g (32 srv)",
@@ -149,13 +159,13 @@
         "sample_name": "Impact Whey Protein Powder 1.92kg - 64servings Vanilla Honeycomb with Crunchy Biscuit Pieces"
       },
       {
-        "label": "2.07 kg (90 srv)",
-        "weight_kg": 2.07,
+        "label": "2.7 kg (90 srv)",
+        "weight_kg": 2.7,
         "servings": 90,
-        "price": 60.99,
-        "price_per_serving": 0.6777,
-        "price_per_kg": 29.46,
-        "sample_name": "Impact Whey Protein Powder 2.07kg - 90servings Unflavoured (+Collagen)"
+        "price": 72.99,
+        "price_per_serving": 0.811,
+        "price_per_kg": 27.03,
+        "sample_name": "Impact Whey Protein Powder 2700g - 90servings Cookie Crumble (Milkshake)"
       },
       {
         "label": "3.6 kg (120 srv)",
@@ -165,33 +175,24 @@
         "price_per_serving": 0.8041,
         "price_per_kg": 26.8,
         "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
-      },
-      {
-        "label": "3.75 kg (150 srv)",
-        "weight_kg": 3.75,
-        "servings": 150,
-        "price": 96.49,
-        "price_per_serving": 0.6433,
-        "price_per_kg": 25.73,
-        "sample_name": "Impact Whey Protein Powder 3750g - 150servings Chocolate (+Collagen)"
       }
     ],
     "best_variant": {
-      "label": "3.75 kg (150 srv)",
-      "weight_kg": 3.75,
-      "servings": 150,
+      "label": "3.6 kg (120 srv)",
+      "weight_kg": 3.6,
+      "servings": 120,
       "price": 96.49,
-      "price_per_serving": 0.6433,
-      "price_per_kg": 25.73,
-      "sample_name": "Impact Whey Protein Powder 3750g - 150servings Chocolate (+Collagen)"
+      "price_per_serving": 0.8041,
+      "price_per_kg": 26.8,
+      "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
     },
     "current_price": 96.49,
-    "current_unit_price": 0.643,
+    "current_unit_price": 0.804,
     "unit_label": "serving",
-    "target_price": 0.5,
-    "last_checked": "2026-12-30T18:34:30Z",
+    "target_price": 0.65,
+    "last_checked": "2026-12-30T18:41:16Z",
     "last_error": null,
-    "rolling_avg": 0.643,
+    "rolling_avg": 0.697,
     "all_time_low": 0.643
   }
 }
