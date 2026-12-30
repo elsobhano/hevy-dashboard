@@ -147,8 +147,17 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
 
         if h.get("mode") == "variants":
             best = h.get("best_variant") or {}
+            # Sort best deals (lowest £/serving) at the top so scrolling UP reveals better deals
+            sorted_variants = sorted(
+                h.get("variants", []),
+                key=lambda v: (
+                    v.get("price_per_serving") if v.get("price_per_serving") is not None else 999999,
+                    v.get("price_per_kg") if v.get("price_per_kg") is not None else 999999,
+                    v.get("price", 999999),
+                ),
+            )
             rows_html = ""
-            for v in h.get("variants", []):
+            for v in sorted_variants:
                 is_best = v.get("label") == best.get("label") and v.get("price") == best.get("price")
                 row_style = ' style="background:rgba(34,197,94,0.12);"' if is_best else ""
                 star = "🏆 " if is_best else ""
@@ -183,7 +192,7 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
                 Tracked Low: {curr}{low_val:.2f}/{unit_lbl} ·
                 Checked {checked} UTC
               </div>
-              <div style="overflow-x:auto;">
+              <div class="table-scroll">
                 <table>
                   <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>{curr}/Srv</th><th>{curr}/kg</th></tr></thead>
                   <tbody>{rows_html}</tbody>
@@ -251,9 +260,10 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
   .card-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }}
   .badge {{ background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }}
   .pill {{ color: var(--muted); font-size: 0.75rem; white-space: nowrap; }}
+  .table-scroll {{ max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
   th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }}
-  th {{ color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }}
+  th {{ color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; position: sticky; top: 0; background: var(--card); z-index: 1; }}
 </style>
 </head>
 <body>
@@ -290,6 +300,12 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
 
   {cards}
 </div>
+<script>
+  // Default each product table to the bottom (showing the last 5 rows); scroll up to see better deals
+  document.querySelectorAll('.table-scroll').forEach(el => {{
+    el.scrollTop = el.scrollHeight;
+  }});
+</script>
 </body>
 </html>
 """
@@ -451,9 +467,10 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
   .ex-list li {{ display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #263348; font-size: 0.88rem; }}
   .ex-list li:last-child {{ border-bottom: none; }}
   .pill {{ color: var(--muted); font-size: 0.78rem; white-space: nowrap; }}
+  .table-scroll {{ max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
   th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }}
-  th {{ color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }}
+  th {{ color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; position: sticky; top: 0; background: var(--card); z-index: 1; }}
   .goals {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }}
   .goal-item {{ background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }}
   .goal-item strong {{ color: var(--accent); display: block; margin-bottom: 2px; }}
