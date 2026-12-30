@@ -1,0 +1,187 @@
+{
+  "myprotein-impact-whey-collagen": {
+    "name": "Myprotein Impact Whey Protein + Collagen",
+    "url": "https://www.myprotein.com/p/sports-nutrition/impact-whey-protein-collagen/17725536/",
+    "currency": "£",
+    "samples": [
+      {
+        "ts": "2026-12-30T18:23:55Z",
+        "price": 0.643,
+        "pack_price": 96.49
+      }
+    ],
+    "alerted_price": null,
+    "last_status": "ok",
+    "mode": "variants",
+    "variants": [
+      {
+        "label": "345 g (15 srv)",
+        "weight_kg": 0.345,
+        "servings": 15,
+        "price": 13.49,
+        "price_per_serving": 0.8993,
+        "price_per_kg": 39.1,
+        "sample_name": "Impact Whey Protein + Collagen 345g -Â 15servings Unflavoured"
+      },
+      {
+        "label": "750 g (30 srv)",
+        "weight_kg": 0.75,
+        "servings": 30,
+        "price": 21.99,
+        "price_per_serving": 0.733,
+        "price_per_kg": 29.32,
+        "sample_name": "Impact Whey Protein + Collagen 750g -Â 30servings Vanilla"
+      },
+      {
+        "label": "2.25 kg (90 srv)",
+        "weight_kg": 2.25,
+        "servings": 90,
+        "price": 60.99,
+        "price_per_serving": 0.6777,
+        "price_per_kg": 27.11,
+        "sample_name": "Impact Whey Protein + Collagen 2.25kg - 90servings Chocolate"
+      },
+      {
+        "label": "3.75 kg (150 srv)",
+        "weight_kg": 3.75,
+        "servings": 150,
+        "price": 96.49,
+        "price_per_serving": 0.6433,
+        "price_per_kg": 25.73,
+        "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
+      }
+    ],
+    "best_variant": {
+      "label": "3.75 kg (150 srv)",
+      "weight_kg": 3.75,
+      "servings": 150,
+      "price": 96.49,
+      "price_per_serving": 0.6433,
+      "price_per_kg": 25.73,
+      "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
+    },
+    "current_price": 96.49,
+    "current_unit_price": 0.643,
+    "unit_label": "serving",
+    "target_price": 0.55,
+    "last_checked": "2026-12-30T18:23:55Z",
+    "last_error": null,
+    "rolling_avg": 0.643,
+    "all_time_low": 0.643
+  },
+  "myprotein-impact-whey": {
+    "name": "Myprotein Impact Whey Protein Powder",
+    "url": "https://www.myprotein.com/p/sports-nutrition/impact-whey-protein-powder/10530943/",
+    "currency": "£",
+    "samples": [
+      {
+        "ts": "2026-12-30T18:23:55Z",
+        "price": 0.643,
+        "pack_price": 96.49
+      }
+    ],
+    "alerted_price": null,
+    "last_status": "ok",
+    "mode": "variants",
+    "variants": [
+      {
+        "label": "360 g (15 srv)",
+        "weight_kg": 0.36,
+        "servings": 15,
+        "price": 13.49,
+        "price_per_serving": 0.8993,
+        "price_per_kg": 37.47,
+        "sample_name": "Impact Whey Protein Powder 360g - 15servings Strawberry Cream (+Collagen)"
+      },
+      {
+        "label": "500 g (16 srv)",
+        "weight_kg": 0.5,
+        "servings": 16,
+        "price": 17.99,
+        "price_per_serving": 1.1244,
+        "price_per_kg": 35.98,
+        "sample_name": "Impact Whey Protein Powder 500g - 16servings Chocolate Brownie"
+      },
+      {
+        "label": "720 g (30 srv)",
+        "weight_kg": 0.72,
+        "servings": 30,
+        "price": 21.99,
+        "price_per_serving": 0.733,
+        "price_per_kg": 30.54,
+        "sample_name": "Impact Whey Protein Powder 720g - 30servings Strawberry Cream (+Collagen)"
+      },
+      {
+        "label": "960 g (32 srv)",
+        "weight_kg": 0.96,
+        "servings": 32,
+        "price": 29.99,
+        "price_per_serving": 0.9372,
+        "price_per_kg": 31.24,
+        "sample_name": "Impact Whey Protein Powder 960g - 32servings Vanilla Honeycomb with Crunchy Biscuit Pieces"
+      },
+      {
+        "label": "2 kg (62 srv)",
+        "weight_kg": 2.0,
+        "servings": 62,
+        "price": 61.49,
+        "price_per_serving": 0.9918,
+        "price_per_kg": 30.75,
+        "sample_name": "Impact Whey Protein Powder 2kg - 62servings MarsÂ®"
+      },
+      {
+        "label": "1.92 kg (64 srv)",
+        "weight_kg": 1.92,
+        "servings": 64,
+        "price": 52.99,
+        "price_per_serving": 0.828,
+        "price_per_kg": 27.6,
+        "sample_name": "Impact Whey Protein Powder 1.92kg - 64servings Vanilla Honeycomb with Crunchy Biscuit Pieces"
+      },
+      {
+        "label": "2.07 kg (90 srv)",
+        "weight_kg": 2.07,
+        "servings": 90,
+        "price": 60.99,
+        "price_per_serving": 0.6777,
+        "price_per_kg": 29.46,
+        "sample_name": "Impact Whey Protein Powder 2.07kg - 90servings Unflavoured (+Collagen)"
+      },
+      {
+        "label": "3.6 kg (120 srv)",
+        "weight_kg": 3.6,
+        "servings": 120,
+        "price": 96.49,
+        "price_per_serving": 0.8041,
+        "price_per_kg": 26.8,
+        "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
+      },
+      {
+        "label": "3.75 kg (150 srv)",
+        "weight_kg": 3.75,
+        "servings": 150,
+        "price": 96.49,
+        "price_per_serving": 0.6433,
+        "price_per_kg": 25.73,
+        "sample_name": "Impact Whey Protein Powder 3750g - 150servings Chocolate (+Collagen)"
+      }
+    ],
+    "best_variant": {
+      "label": "3.75 kg (150 srv)",
+      "weight_kg": 3.75,
+      "servings": 150,
+      "price": 96.49,
+      "price_per_serving": 0.6433,
+      "price_per_kg": 25.73,
+      "sample_name": "Impact Whey Protein Powder 3750g - 150servings Chocolate (+Collagen)"
+    },
+    "current_price": 96.49,
+    "current_unit_price": 0.643,
+    "unit_label": "serving",
+    "target_price": 0.5,
+    "last_checked": "2026-12-30T18:23:55Z",
+    "last_error": null,
+    "rolling_avg": 0.643,
+    "all_time_low": 0.643
+  }
+}
