@@ -16,6 +16,13 @@
     line-height: 1.5;
   }
   .wrap { max-width: 1180px; margin: 0 auto; }
+  nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .nav-link {
+    text-decoration: none; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600;
+  }
+  .nav-link.active { color: var(--text); border-color: var(--accent); background: rgba(56,189,248,0.12); }
   header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
   h1 { margin: 0; font-size: 1.75rem; }
   h2 { margin: 28px 0 14px; font-size: 1.15rem; color: #e2e8f0; }
@@ -51,12 +58,16 @@
 </head>
 <body>
 <div class="wrap">
+  <nav>
+    <a class="nav-link active" href="index.html">🏋️ Health &amp; Training</a>
+    <a class="nav-link" href="deals.html">🛒 UK Deals &amp; Price Tracker</a>
+  </nav>
   <header>
     <div>
       <h1>🏋️ Health &amp; Training Dashboard</h1>
       <div class="muted">Hevy Workouts + iPhone Apple Health Steps · Auto-updated daily via GitHub Actions</div>
     </div>
-    <div class="muted">Updated 2026-12-30 18:44 UTC</div>
+    <div class="muted">Updated 2026-12-30 18:53 UTC</div>
   </header>
 
   <section class="kpis">
@@ -218,47 +229,6 @@
       <div class="goal-item"><strong>Forearms (2×/week)</strong>Reverse Curl (Cable) on Upper 2 + Wrist Curl superset on Arms</div>
       <div class="goal-item"><strong>Glutes &amp; Upper Back</strong>Hip Thrust on Lower 2 + Chest Supported Incline Row on Upper 1</div>
     </div>
-  </section>
-  
-  <h2>🛒 UK Deals &amp; Pack-Size Value Tracker</h2>
-  <section class="grid-2">
-    
-            <div class="card">
-              <div class="card-head">
-                <h3><a href="https://www.myprotein.com/p/sports-nutrition/impact-whey-protein-collagen/17725536/" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">Myprotein Impact Whey Protein + Collagen ↗</a></h3>
-                <span class="badge" style="">Target: £0.55/serving</span>
-              </div>
-              <div class="muted" style="margin-bottom:10px;">
-                Best: <strong style="color:var(--green);">£0.64/serving</strong> (Chocolate) ·
-                30d Avg: £0.64/serving ·
-                Low: £0.64/serving ·
-                Checked 2026-12-30 18:44 UTC
-              </div>
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>£/Srv</th><th>£/kg</th></tr></thead>
-                  <tbody><tr><td>345 g (15 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Unflavoured, Chocolate (+1 more) <span class='pill'>#17725539</span></td><td><strong>£13.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.90</td><td>£39.10</td></tr><tr><td>750 g (30 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Vanilla, Strawberry Cream <span class='pill'>#17725541</span></td><td><strong>£21.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.73</td><td>£29.32</td></tr><tr><td>2.25 kg (90 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Chocolate, Vanilla (+2 more) <span class='pill'>#17764388</span></td><td><strong>£60.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.68</td><td>£27.11</td></tr><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.75 kg (150 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Chocolate <span class='pill'>#17737112</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.64</td><td>£25.73</td></tr></tbody>
-                </table>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-head">
-                <h3><a href="https://www.myprotein.com/p/sports-nutrition/impact-whey-protein-powder/10530943/" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">Myprotein Impact Whey Protein Powder ↗</a></h3>
-                <span class="badge" style="">Target: £0.65/serving</span>
-              </div>
-              <div class="muted" style="margin-bottom:10px;">
-                Best: <strong style="color:var(--green);">£0.80/serving</strong> (White Coconut Truffle (Milkshake)) ·
-                30d Avg: £0.72/serving ·
-                Low: £0.64/serving ·
-                Checked 2026-12-30 18:44 UTC
-              </div>
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>£/Srv</th><th>£/kg</th></tr></thead>
-                  <tbody><tr><td>465 g (15 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Vanilla (+Fibre), Strawberry (+Fibre) <span class='pill'>#18084636</span></td><td><strong>£14.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.97</td><td>£31.16</td></tr><tr><td>500 g (16 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Chocolate Brownie <span class='pill'>#13442846</span></td><td><strong>£17.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.12</td><td>£35.98</td></tr><tr><td>840 g (30 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Milk Tea, Yoghurt (+4 more) <span class='pill'>#17712132</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£1.00</td><td>£35.70</td></tr><tr><td>960 g (32 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#15644753</span></td><td><strong>£29.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.94</td><td>£31.24</td></tr><tr><td>2 kg (62 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Mars® <span class='pill'>#18062363</span></td><td><strong>£61.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.99</td><td>£30.75</td></tr><tr><td>1.92 kg (64 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Vanilla Honeycomb with Crunchy Biscuit Pieces <span class='pill'>#16570959</span></td><td><strong>£52.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.83</td><td>£27.60</td></tr><tr><td>2.7 kg (90 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>Cookie Crumble (Milkshake), Vanilla Ice Cream (Milkshake) (+1 more) <span class='pill'>#17787091</span></td><td><strong>£72.99</strong></td><td style='color:var(--accent);font-weight:600;'>£0.81</td><td>£27.03</td></tr><tr style="background:rgba(34,197,94,0.12);"><td>🏆 3.6 kg (120 srv)</td><td style='font-size:0.82rem;color:#cbd5e1;'>White Coconut Truffle (Milkshake), White Chocolate Swirl (Milkshake) (+1 more) <span class='pill'>#17927954</span></td><td><strong>£96.49</strong></td><td style='color:var(--accent);font-weight:600;'>£0.80</td><td>£26.80</td></tr></tbody>
-                </table>
-              </div>
-            </div>
   </section>
 
   <h2>Your 5-Day Split (5 Routines)</h2>
