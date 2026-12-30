@@ -118,12 +118,20 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
         status = h.get("last_status", "pending")
         checked = str(h.get("last_checked", ""))[:16].replace("T", " ")
 
+        img_url = h.get("image_url")
+        thumb_html = (
+            f'<img class="prod-thumb" src="{html.escape(str(img_url))}" alt="{name}" loading="lazy">'
+            if img_url
+            else ""
+        )
+        title_html = f'<div class="prod-title">{thumb_html}<h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3></div>'
+
         if status != "ok":
             err = html.escape(str(h.get("last_error") or "Unable to fetch price"))
             cards += f"""
-            <div class="card">
+            <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
-                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                {title_html}
                 <span class="badge" style="color:#f87171;">⚠️ Check Failed</span>
               </div>
               <div class="muted">{err}</div>
@@ -183,7 +191,7 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
             cards += f"""
             <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
-                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                {title_html}
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
               <div class="muted" style="margin-bottom:12px;">
@@ -205,7 +213,7 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
             cards += f"""
             <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
-                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                {title_html}
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
               <div class="kpi-val" style="color:var(--accent);font-size:1.35rem;">{curr}{cp:.2f}<span class="muted">{unit_str}</span></div>
@@ -257,7 +265,9 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
   .kpi-val {{ font-size: 1.5rem; font-weight: 700; margin-top: 4px; }}
   .kpi-sub {{ color: var(--muted); font-size: 0.8rem; margin-top: 2px; }}
   .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }}
-  .card-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }}
+  .card-head {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }}
+  .prod-title {{ display: flex; align-items: center; gap: 12px; }}
+  .prod-thumb {{ width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px; flex-shrink: 0; border: 1px solid var(--border); }}
   .badge {{ background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }}
   .pill {{ color: var(--muted); font-size: 0.75rem; white-space: nowrap; }}
   .table-scroll {{ max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }}
