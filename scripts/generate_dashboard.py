@@ -98,6 +98,41 @@ def parse_iso(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
+def build_sparkline_svg(samples: list[dict], curr: str, unit_lbl: str) -> str:
+    vals = [float(s["price"]) for s in samples if isinstance(s, dict) and s.get("price") is not None]
+    if not vals:
+        return ""
+    w, h, pad = 260, 46, 6
+    lo, hi = min(vals), max(vals)
+    span = (hi - lo) if hi > lo else 1.0
+    if len(vals) == 1:
+        pts = [(pad, h / 2), (w - pad, h / 2)]
+    else:
+        pts = [
+            (
+                pad + i * (w - 2 * pad) / (len(vals) - 1),
+                (h - pad) - ((v - lo) / span) * (h - 2 * pad) if hi > lo else h / 2,
+            )
+            for i, v in enumerate(vals)
+        ]
+    poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"{pts[0][0]:.1f},{h - pad} " + poly + f" {pts[-1][0]:.1f},{h - pad}"
+    lx, ly = pts[-1]
+    return f"""
+    <div class="spark-wrap">
+      <svg viewBox="0 0 {w} {h}" class="spark-svg" preserveAspectRatio="none">
+        <polygon points="{area}" fill="rgba(56,189,248,0.14)" />
+        <polyline points="{poly}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="#22c55e" />
+      </svg>
+      <div class="spark-meta">
+        <span>Low: {curr}{lo:.2f}/{unit_lbl}</span>
+        <span>{len(vals)} checks</span>
+        <span>High: {curr}{hi:.2f}/{unit_lbl}</span>
+      </div>
+    </div>"""
+
+
 def build_deals_page(history_path: Path) -> tuple[str, int]:
     now = datetime.now(timezone.utc)
     updated_str = now.strftime("%Y-%m-%d %H:%M UTC")
@@ -188,18 +223,22 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
                     f"<td>{ppk}</td>"
                     f"</tr>"
                 )
+            spark_html = build_sparkline_svg(h.get("samples", []), curr, unit_lbl)
+            pct_avg = h.get("pct_vs_avg")
+            pct_str = f" ({pct_avg:+.1f}% vs avg)" if isinstance(pct_avg, (int, float)) and pct_avg != 0 else ""
             cards += f"""
             <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
                 {title_html}
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
-              <div class="muted" style="margin-bottom:12px;">
+              <div class="muted" style="margin-bottom:8px;">
                 Best: <strong style="color:var(--green);">{curr}{cur_unit:.2f}/{unit_lbl}</strong> ({html.escape(str(best.get('flavour', '')))}) ·
-                30d Avg: {curr}{avg_val:.2f}/{unit_lbl} ·
+                30d Avg: {curr}{avg_val:.2f}/{unit_lbl}{pct_str} ·
                 Tracked Low: {curr}{low_val:.2f}/{unit_lbl} ·
                 Checked {checked} UTC
               </div>
+              {spark_html}
               <div class="table-scroll">
                 <table>
                   <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>{curr}/Srv</th><th>{curr}/kg</th></tr></thead>
@@ -270,6 +309,9 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
   .prod-thumb {{ width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px; flex-shrink: 0; border: 1px solid var(--border); }}
   .badge {{ background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }}
   .pill {{ color: var(--muted); font-size: 0.75rem; white-space: nowrap; }}
+  .spark-wrap {{ background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px 6px; margin-bottom: 12px; }}
+  .spark-svg {{ width: 100%; height: 46px; display: block; }}
+  .spark-meta {{ display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }}
   .table-scroll {{ max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
   th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }}
@@ -477,6 +519,9 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
   .ex-list li {{ display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #263348; font-size: 0.88rem; }}
   .ex-list li:last-child {{ border-bottom: none; }}
   .pill {{ color: var(--muted); font-size: 0.78rem; white-space: nowrap; }}
+  .spark-wrap {{ background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px 6px; margin-bottom: 12px; }}
+  .spark-svg {{ width: 100%; height: 46px; display: block; }}
+  .spark-meta {{ display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }}
   .table-scroll {{ max-height: 245px; overflow-y: auto; overflow-x: auto; border-radius: 8px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
   th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }}
