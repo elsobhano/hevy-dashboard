@@ -103,6 +103,34 @@ def size_bucket_label(weight_kg: float | None, servings: int | None) -> str:
     return w_lbl
 
 
+def extract_image_url(soup: BeautifulSoup) -> str | None:
+    """Extract product thumbnail URL from JSON-LD or OpenGraph meta tags."""
+    for block in extract_json_ld_blocks(soup):
+        for node in iter_ld_nodes(block):
+            t = node.get("@type")
+            if t in ("ProductGroup", "Product") or (isinstance(t, list) and "Product" in t):
+                img = node.get("image")
+                if isinstance(img, list) and img:
+                    img = img[0]
+                if isinstance(img, dict):
+                    img = img.get("url")
+                if isinstance(img, str) and img.startswith("http"):
+                    return img
+                # Fallback to first variant image
+                for v in node.get("hasVariant", []) or []:
+                    if isinstance(v, dict):
+                        vi = v.get("image")
+                        if isinstance(vi, list) and vi:
+                            vi = vi[0]
+                        if isinstance(vi, str) and vi.startswith("http"):
+                            return vi
+    for prop in ("og:image", "twitter:image"):
+        meta = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+        if meta and meta.get("content", "").startswith("http"):
+            return meta["content"]
+    return None
+
+
 def extract_flavour(name: str) -> str:
     """Cleanly extract the flavour/variant suffix from a Myprotein-style variant name."""
     clean = name.replace("\u00a0", " ").replace("Â", "").strip()
@@ -294,6 +322,9 @@ def main() -> None:
             resp = requests.get(url, headers=HEADERS, timeout=25)
             resp.raise_for_status()
             soup = BeautifulSoup(resp.text, "lxml")
+            img_url = extract_image_url(soup)
+            if img_url:
+                entry["image_url"] = img_url
 
             if mode == "variants":
                 tiers = extract_variants(
