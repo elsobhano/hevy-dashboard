@@ -8,6 +8,11 @@
         "ts": "2026-12-30T18:23:55Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:34:30Z",
+        "price": 0.643,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -64,7 +69,7 @@
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2026-12-30T18:23:55Z",
+    "last_checked": "2026-12-30T18:34:30Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643
@@ -76,6 +81,11 @@
     "samples": [
       {
         "ts": "2026-12-30T18:23:55Z",
+        "price": 0.643,
+        "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:34:30Z",
         "price": 0.643,
         "pack_price": 96.49
       }
@@ -179,7 +189,7 @@
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.5,
-    "last_checked": "2026-12-30T18:23:55Z",
+    "last_checked": "2026-12-30T18:34:30Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643
