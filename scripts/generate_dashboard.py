@@ -148,9 +148,18 @@ def build_deals_html(history_path: Path) -> str:
                 star = "🏆 " if is_best else ""
                 pps = f"{curr}{v['price_per_serving']:.2f}" if v.get("price_per_serving") else "—"
                 ppk = f"{curr}{v['price_per_kg']:.2f}" if v.get("price_per_kg") else "—"
+                flavs = v.get("flavours_at_price") or ([v["flavour"]] if v.get("flavour") else [])
+                if len(flavs) > 2:
+                    flav_str = f"{flavs[0]}, {flavs[1]} (+{len(flavs) - 2} more)"
+                elif flavs:
+                    flav_str = ", ".join(flavs)
+                else:
+                    flav_str = "—"
+                sku_str = f" <span class='pill'>#{v['sku']}</span>" if v.get("sku") else ""
                 rows_html += (
                     f"<tr{row_style}>"
                     f"<td>{star}{html.escape(str(v.get('label', '')))}</td>"
+                    f"<td style='font-size:0.82rem;color:#cbd5e1;'>{html.escape(flav_str)}{sku_str}</td>"
                     f"<td><strong>{curr}{v['price']:.2f}</strong></td>"
                     f"<td style='color:var(--accent);font-weight:600;'>{pps}</td>"
                     f"<td>{ppk}</td>"
@@ -163,14 +172,14 @@ def build_deals_html(history_path: Path) -> str:
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
               <div class="muted" style="margin-bottom:10px;">
-                Best: <strong style="color:var(--green);">{curr}{cur_unit:.2f}/{unit_lbl}</strong> ·
+                Best: <strong style="color:var(--green);">{curr}{cur_unit:.2f}/{unit_lbl}</strong> ({html.escape(str(best.get('flavour', '')))}) ·
                 30d Avg: {curr}{avg_val:.2f}/{unit_lbl} ·
                 Low: {curr}{low_val:.2f}/{unit_lbl} ·
                 Checked {checked} UTC
               </div>
               <div style="overflow-x:auto;">
                 <table>
-                  <thead><tr><th>Pack Size</th><th>Price</th><th>{curr}/Serving</th><th>{curr}/kg</th></tr></thead>
+                  <thead><tr><th>Pack Size</th><th>Flavour (Cheapest)</th><th>Price</th><th>{curr}/Srv</th><th>{curr}/kg</th></tr></thead>
                   <tbody>{rows_html}</tbody>
                 </table>
               </div>
