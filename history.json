@@ -38,6 +38,11 @@
         "ts": "2026-12-30T19:00:29Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T19:49:19Z",
+        "price": 0.643,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -125,11 +130,12 @@
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2026-12-30T19:00:29Z",
+    "last_checked": "2026-12-30T19:49:19Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643,
-    "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17772788-1855352349423338.jpg&format=webp&width=1500&height=1500&fit=cover"
+    "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17772788-1855352349423338.jpg&format=webp&width=1500&height=1500&fit=cover",
+    "pct_vs_avg": 0.0
   },
   "myprotein-impact-whey": {
     "name": "Myprotein Impact Whey Protein Powder",
@@ -170,6 +176,11 @@
         "ts": "2026-12-30T19:00:29Z",
         "price": 0.804,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T19:49:19Z",
+        "price": 0.804,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -190,20 +201,6 @@
         ],
         "sku": "18084636",
         "sample_name": "Impact Whey Protein Powder 465g - 15servings Vanilla (+Fibre)"
-      },
-      {
-        "label": "500 g (16 srv)",
-        "weight_kg": 0.5,
-        "servings": 16,
-        "price": 17.99,
-        "price_per_serving": 1.1244,
-        "price_per_kg": 35.98,
-        "flavour": "Chocolate Brownie",
-        "flavours_at_price": [
-          "Chocolate Brownie"
-        ],
-        "sku": "13442846",
-        "sample_name": "Impact Whey Protein Powder 500g - 16servings Chocolate Brownie"
       },
       {
         "label": "840 g (30 srv)",
@@ -319,10 +316,11 @@
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2026-12-30T19:00:29Z",
+    "last_checked": "2026-12-30T19:49:19Z",
     "last_error": null,
-    "rolling_avg": 0.758,
+    "rolling_avg": 0.764,
     "all_time_low": 0.643,
-    "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover"
+    "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover",
+    "pct_vs_avg": 5.2
   }
 }
