@@ -98,16 +98,18 @@ def parse_iso(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
-def build_deals_html(history_path: Path) -> str:
-    if not history_path.exists():
-        return ""
-    try:
-        history = json.loads(history_path.read_text(encoding="utf-8"))
-    except Exception:
-        return ""
-    if not history:
-        return ""
+def build_deals_page(history_path: Path) -> tuple[str, int]:
+    now = datetime.now(timezone.utc)
+    updated_str = now.strftime("%Y-%m-%d %H:%M UTC")
+    history = {}
+    if history_path.exists():
+        try:
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+        except Exception:
+            history = {}
 
+    active_deals = 0
+    best_srv_prices = []
     cards = ""
     for item_id, h in history.items():
         name = html.escape(str(h.get("name", item_id)))
@@ -133,9 +135,13 @@ def build_deals_html(history_path: Path) -> str:
         target = h.get("target_price")
         avg_val = h.get("rolling_avg")
         low_val = h.get("all_time_low")
+        if cur_unit is not None:
+            best_srv_prices.append((cur_unit, curr, unit_lbl, h.get("name", item_id)))
         is_deal = (target is not None and cur_unit is not None and cur_unit <= target) or (
             h.get("mode") == "single" and target is not None and h.get("current_price", 999999) <= target
         )
+        if is_deal:
+            active_deals += 1
         badge_style = "color:#22c55e;border-color:#22c55e;" if is_deal else ""
         badge_text = "🔥 DEAL ALERT!" if is_deal else f"Target: {curr}{target:.2f}/{unit_lbl}" if target else "Tracking"
 
@@ -159,22 +165,22 @@ def build_deals_html(history_path: Path) -> str:
                 rows_html += (
                     f"<tr{row_style}>"
                     f"<td>{star}{html.escape(str(v.get('label', '')))}</td>"
-                    f"<td style='font-size:0.82rem;color:#cbd5e1;'>{html.escape(flav_str)}{sku_str}</td>"
+                    f"<td style='font-size:0.84rem;color:#cbd5e1;'>{html.escape(flav_str)}{sku_str}</td>"
                     f"<td><strong>{curr}{v['price']:.2f}</strong></td>"
                     f"<td style='color:var(--accent);font-weight:600;'>{pps}</td>"
                     f"<td>{ppk}</td>"
                     f"</tr>"
                 )
             cards += f"""
-            <div class="card">
+            <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
                 <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
-              <div class="muted" style="margin-bottom:10px;">
+              <div class="muted" style="margin-bottom:12px;">
                 Best: <strong style="color:var(--green);">{curr}{cur_unit:.2f}/{unit_lbl}</strong> ({html.escape(str(best.get('flavour', '')))}) ·
                 30d Avg: {curr}{avg_val:.2f}/{unit_lbl} ·
-                Low: {curr}{low_val:.2f}/{unit_lbl} ·
+                Tracked Low: {curr}{low_val:.2f}/{unit_lbl} ·
                 Checked {checked} UTC
               </div>
               <div style="overflow-x:auto;">
@@ -188,23 +194,109 @@ def build_deals_html(history_path: Path) -> str:
             cp = h.get("current_price", 0)
             unit_str = f" ({curr}{cur_unit:.2f}/{unit_lbl})" if cur_unit else ""
             cards += f"""
-            <div class="card">
+            <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
                 <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
               <div class="kpi-val" style="color:var(--accent);font-size:1.35rem;">{curr}{cp:.2f}<span class="muted">{unit_str}</span></div>
-              <div class="muted" style="margin-top:6px;">30d Avg: {curr}{avg_val:.2f} · Low: {curr}{low_val:.2f} · Checked {checked} UTC</div>
+              <div class="muted" style="margin-top:6px;">30d Avg: {curr}{avg_val:.2f} · Tracked Low: {curr}{low_val:.2f} · Checked {checked} UTC</div>
             </div>"""
 
-    return f"""
-  <h2>🛒 UK Deals &amp; Pack-Size Value Tracker</h2>
-  <section class="grid-2">
-    {cards}
-  </section>"""
+    if not cards:
+        cards = '<div class="card"><div class="muted">No products tracked yet. Add items to watchlist.json.</div></div>'
+
+    if best_srv_prices:
+        b_val, b_curr, b_lbl, b_name = min(best_srv_prices, key=lambda x: x[0])
+        best_kpi = f"{b_curr}{b_val:.2f}/{b_lbl}"
+        best_sub = html.escape(b_name)
+    else:
+        best_kpi, best_sub = "—", "No price data yet"
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Deals &amp; Price Tracker</title>
+<style>
+  :root {{
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }}
+  .wrap {{ max-width: 1180px; margin: 0 auto; }}
+  nav {{ display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }}
+  .nav-link {{
+    text-decoration: none; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600;
+  }}
+  .nav-link.active {{ color: var(--text); border-color: var(--accent); background: rgba(56,189,248,0.12); }}
+  header {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }}
+  h1 {{ margin: 0; font-size: 1.75rem; }}
+  h3 {{ margin: 0; font-size: 1.05rem; }}
+  .muted {{ color: var(--muted); font-size: 0.9rem; }}
+  .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }}
+  .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }}
+  .kpi-lbl {{ color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }}
+  .kpi-val {{ font-size: 1.5rem; font-weight: 700; margin-top: 4px; }}
+  .kpi-sub {{ color: var(--muted); font-size: 0.8rem; margin-top: 2px; }}
+  .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }}
+  .card-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }}
+  .badge {{ background: #0f172a; border: 1px solid var(--border); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }}
+  .pill {{ color: var(--muted); font-size: 0.75rem; white-space: nowrap; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; }}
+  th, td {{ text-align: left; padding: 10px 8px; border-bottom: 1px solid #263348; }}
+  th {{ color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="nav-link" href="index.html">🏋️ Health &amp; Training</a>
+    <a class="nav-link active" href="deals.html">🛒 UK Deals &amp; Price Tracker</a>
+  </nav>
+  <header>
+    <div>
+      <h1>🛒 UK Deals &amp; Pack-Size Value Tracker</h1>
+      <div class="muted">Checked every 4 hours via GitHub Actions · Telegram alerts on target drops</div>
+    </div>
+    <div class="muted">Updated {updated_str}</div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-lbl">Tracked Products</div>
+      <div class="kpi-val">{len(history)}</div>
+      <div class="kpi-sub">UK GBP (£) watchlist</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Active Deal Alerts</div>
+      <div class="kpi-val" style="color:{'var(--green)' if active_deals else 'var(--text)'};">{active_deals}</div>
+      <div class="kpi-sub">Items at or below target</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Best Unit Value Now</div>
+      <div class="kpi-val" style="color:var(--accent);">{best_kpi}</div>
+      <div class="kpi-sub">{best_sub}</div>
+    </div>
+  </section>
+
+  {cards}
+</div>
+</body>
+</html>
+"""
+    return page_html, active_deals
 
 
-def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str, int]], deals_html: str = "") -> str:
+def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str, int]], active_deals: int = 0) -> str:
     now = datetime.now(timezone.utc)
     six_weeks_ago = now - timedelta(days=42)
 
@@ -327,6 +419,13 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
     line-height: 1.5;
   }}
   .wrap {{ max-width: 1180px; margin: 0 auto; }}
+  nav {{ display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }}
+  .nav-link {{
+    text-decoration: none; color: var(--muted); background: var(--card);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600;
+  }}
+  .nav-link.active {{ color: var(--text); border-color: var(--accent); background: rgba(56,189,248,0.12); }}
   header {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }}
   h1 {{ margin: 0; font-size: 1.75rem; }}
   h2 {{ margin: 28px 0 14px; font-size: 1.15rem; color: #e2e8f0; }}
@@ -362,6 +461,10 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
 </head>
 <body>
 <div class="wrap">
+  <nav>
+    <a class="nav-link active" href="index.html">🏋️ Health &amp; Training</a>
+    <a class="nav-link" href="deals.html">🛒 UK Deals &amp; Price Tracker{' 🔥' if active_deals else ''}</a>
+  </nav>
   <header>
     <div>
       <h1>🏋️ Health &amp; Training Dashboard</h1>
@@ -420,7 +523,6 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
       <div class="goal-item"><strong>Glutes &amp; Upper Back</strong>Hip Thrust on Lower 2 + Chest Supported Incline Row on Upper 1</div>
     </div>
   </section>
-  {deals_html}
 
   <h2>Your 5-Day Split ({len(routines)} Routines)</h2>
   <section class="grid-routines">
@@ -447,10 +549,11 @@ def main() -> None:
 
     steps = fetch_steps(gist_id, gist_token)
     workouts, routines = fetch_hevy(hevy_key)
-    deals_html = build_deals_html(Path("history.json"))
+    deals_html, active_deals = build_deals_page(Path("history.json"))
 
-    Path("index.html").write_text(build_html(workouts, routines, steps, deals_html), encoding="utf-8")
-    print(f"Generated index.html ({len(steps)} step days, {len(workouts)} recent workouts, {len(routines)} routines)")
+    Path("index.html").write_text(build_html(workouts, routines, steps, active_deals), encoding="utf-8")
+    Path("deals.html").write_text(deals_html, encoding="utf-8")
+    print(f"Generated index.html & deals.html ({len(steps)} step days, {len(workouts)} recent workouts, {len(routines)} routines, {active_deals} active deals)")
 
 
 if __name__ == "__main__":
