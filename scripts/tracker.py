@@ -103,6 +103,21 @@ def size_bucket_label(weight_kg: float | None, servings: int | None) -> str:
     return w_lbl
 
 
+def extract_flavour(name: str) -> str:
+    """Cleanly extract the flavour/variant suffix from a Myprotein-style variant name."""
+    clean = name.replace("\u00a0", " ").replace("Â", "").strip()
+    clean = re.sub(r"\s+", " ", clean)
+    # Strip everything up through "<N>servings" if present
+    m = re.search(r"\d+\s*servings?\b\s*[-–]?\s*(.+)$", clean, re.I)
+    if m and m.group(1).strip():
+        return m.group(1).strip()
+    # Fallback: strip product prefix + weight
+    m2 = re.search(r"(?:\d+(?:\.\d+)?\s*(?:kg|g)\b\s*[-–]?\s*)(.+)$", clean, re.I)
+    if m2 and m2.group(1).strip():
+        return m2.group(1).strip()
+    return clean
+
+
 def extract_variants(
     soup: BeautifulSoup,
     serving_size_g: float | None,
@@ -159,6 +174,8 @@ def extract_variants(
 
         price_per_serving = round(price / servings, 4) if servings else None
         price_per_kg = round(price / weight_kg, 2) if weight_kg and weight_kg > 0 else None
+        flavour = extract_flavour(name)
+        sku = str(v.get("sku") or "").strip() or None
 
         candidate = {
             "label": size_bucket_label(weight_kg, servings),
@@ -167,12 +184,17 @@ def extract_variants(
             "price": round(price, 2),
             "price_per_serving": price_per_serving,
             "price_per_kg": price_per_kg,
+            "flavour": flavour,
+            "flavours_at_price": [flavour],
+            "sku": sku,
             "sample_name": name,
         }
         prev = by_bucket.get(bucket_key)
-        # Keep cheapest in-stock variant for each pack tier (preferring lowest £/serving)
+        # Keep cheapest in-stock variant for each pack tier, collecting all flavours at that cheapest price
         if prev is None or candidate["price"] < prev["price"]:
             by_bucket[bucket_key] = candidate
+        elif candidate["price"] == prev["price"] and flavour not in prev["flavours_at_price"]:
+            prev["flavours_at_price"].append(flavour)
 
     tiers = list(by_bucket.values())
     tiers.sort(key=lambda x: (x["servings"] or 0, x["weight_kg"] or 0, x["price"]))
@@ -334,7 +356,7 @@ def main() -> None:
                         prev_alert = entry.get("alerted_price")
                         if prev_alert is None or tracked_metric < prev_alert:
                             tier_lines = "\n".join(
-                                f"• {t['label']}: <b>{currency}{t['price']:.2f}</b> "
+                                f"• {t['label']} ({t.get('flavour', '')}): <b>{currency}{t['price']:.2f}</b> "
                                 f"({currency}{t['price_per_serving']:.2f}/srv · {currency}{t['price_per_kg']:.2f}/kg)"
                                 for t in tiers
                                 if t["price_per_serving"] and t["price_per_kg"]
