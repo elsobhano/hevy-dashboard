@@ -18,6 +18,11 @@
         "ts": "2026-12-30T18:41:16Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:44:37Z",
+        "price": 0.643,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -31,6 +36,13 @@
         "price": 13.49,
         "price_per_serving": 0.8993,
         "price_per_kg": 39.1,
+        "flavour": "Unflavoured",
+        "flavours_at_price": [
+          "Unflavoured",
+          "Chocolate",
+          "Strawberry Cream"
+        ],
+        "sku": "17725539",
         "sample_name": "Impact Whey Protein + Collagen 345g -Â 15servings Unflavoured"
       },
       {
@@ -40,6 +52,12 @@
         "price": 21.99,
         "price_per_serving": 0.733,
         "price_per_kg": 29.32,
+        "flavour": "Vanilla",
+        "flavours_at_price": [
+          "Vanilla",
+          "Strawberry Cream"
+        ],
+        "sku": "17725541",
         "sample_name": "Impact Whey Protein + Collagen 750g -Â 30servings Vanilla"
       },
       {
@@ -49,6 +67,14 @@
         "price": 60.99,
         "price_per_serving": 0.6777,
         "price_per_kg": 27.11,
+        "flavour": "Chocolate",
+        "flavours_at_price": [
+          "Chocolate",
+          "Vanilla",
+          "Unflavoured",
+          "Cookies and Cream"
+        ],
+        "sku": "17764388",
         "sample_name": "Impact Whey Protein + Collagen 2.25kg - 90servings Chocolate"
       },
       {
@@ -58,6 +84,11 @@
         "price": 96.49,
         "price_per_serving": 0.6433,
         "price_per_kg": 25.73,
+        "flavour": "Chocolate",
+        "flavours_at_price": [
+          "Chocolate"
+        ],
+        "sku": "17737112",
         "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
       }
     ],
@@ -68,13 +99,18 @@
       "price": 96.49,
       "price_per_serving": 0.6433,
       "price_per_kg": 25.73,
+      "flavour": "Chocolate",
+      "flavours_at_price": [
+        "Chocolate"
+      ],
+      "sku": "17737112",
       "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
     },
     "current_price": 96.49,
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2026-12-30T18:41:16Z",
+    "last_checked": "2026-12-30T18:44:37Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643
@@ -98,6 +134,11 @@
         "ts": "2026-12-30T18:41:16Z",
         "price": 0.804,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2026-12-30T18:44:37Z",
+        "price": 0.804,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -111,6 +152,12 @@
         "price": 14.49,
         "price_per_serving": 0.966,
         "price_per_kg": 31.16,
+        "flavour": "Vanilla (+Fibre)",
+        "flavours_at_price": [
+          "Vanilla (+Fibre)",
+          "Strawberry (+Fibre)"
+        ],
+        "sku": "18084636",
         "sample_name": "Impact Whey Protein Powder 465g - 15servings Vanilla (+Fibre)"
       },
       {
@@ -120,6 +167,11 @@
         "price": 17.99,
         "price_per_serving": 1.1244,
         "price_per_kg": 35.98,
+        "flavour": "Chocolate Brownie",
+        "flavours_at_price": [
+          "Chocolate Brownie"
+        ],
+        "sku": "13442846",
         "sample_name": "Impact Whey Protein Powder 500g - 16servings Chocolate Brownie"
       },
       {
@@ -129,6 +181,16 @@
         "price": 29.99,
         "price_per_serving": 0.9997,
         "price_per_kg": 35.7,
+        "flavour": "Milk Tea",
+        "flavours_at_price": [
+          "Milk Tea",
+          "Yoghurt",
+          "Matcha latte - original",
+          "Blueberry",
+          "Natural Banana",
+          "Natural Strawberry"
+        ],
+        "sku": "17712132",
         "sample_name": "Impact Whey Protein Powder 840g - 30servings Milk Tea"
       },
       {
@@ -138,6 +200,11 @@
         "price": 29.99,
         "price_per_serving": 0.9372,
         "price_per_kg": 31.24,
+        "flavour": "Vanilla Honeycomb with Crunchy Biscuit Pieces",
+        "flavours_at_price": [
+          "Vanilla Honeycomb with Crunchy Biscuit Pieces"
+        ],
+        "sku": "15644753",
         "sample_name": "Impact Whey Protein Powder 960g - 32servings Vanilla Honeycomb with Crunchy Biscuit Pieces"
       },
       {
@@ -147,6 +214,11 @@
         "price": 61.49,
         "price_per_serving": 0.9918,
         "price_per_kg": 30.75,
+        "flavour": "Mars®",
+        "flavours_at_price": [
+          "Mars®"
+        ],
+        "sku": "18062363",
         "sample_name": "Impact Whey Protein Powder 2kg - 62servings MarsÂ®"
       },
       {
@@ -156,6 +228,11 @@
         "price": 52.99,
         "price_per_serving": 0.828,
         "price_per_kg": 27.6,
+        "flavour": "Vanilla Honeycomb with Crunchy Biscuit Pieces",
+        "flavours_at_price": [
+          "Vanilla Honeycomb with Crunchy Biscuit Pieces"
+        ],
+        "sku": "16570959",
         "sample_name": "Impact Whey Protein Powder 1.92kg - 64servings Vanilla Honeycomb with Crunchy Biscuit Pieces"
       },
       {
@@ -165,6 +242,13 @@
         "price": 72.99,
         "price_per_serving": 0.811,
         "price_per_kg": 27.03,
+        "flavour": "Cookie Crumble (Milkshake)",
+        "flavours_at_price": [
+          "Cookie Crumble (Milkshake)",
+          "Vanilla Ice Cream (Milkshake)",
+          "White Coconut Truffle (Milkshake)"
+        ],
+        "sku": "17787091",
         "sample_name": "Impact Whey Protein Powder 2700g - 90servings Cookie Crumble (Milkshake)"
       },
       {
@@ -174,6 +258,13 @@
         "price": 96.49,
         "price_per_serving": 0.8041,
         "price_per_kg": 26.8,
+        "flavour": "White Coconut Truffle (Milkshake)",
+        "flavours_at_price": [
+          "White Coconut Truffle (Milkshake)",
+          "White Chocolate Swirl (Milkshake)",
+          "Vanilla Ice Cream (Milkshake)"
+        ],
+        "sku": "17927954",
         "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
       }
     ],
@@ -184,15 +275,22 @@
       "price": 96.49,
       "price_per_serving": 0.8041,
       "price_per_kg": 26.8,
+      "flavour": "White Coconut Truffle (Milkshake)",
+      "flavours_at_price": [
+        "White Coconut Truffle (Milkshake)",
+        "White Chocolate Swirl (Milkshake)",
+        "Vanilla Ice Cream (Milkshake)"
+      ],
+      "sku": "17927954",
       "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
     },
     "current_price": 96.49,
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2026-12-30T18:41:16Z",
+    "last_checked": "2026-12-30T18:44:37Z",
     "last_error": null,
-    "rolling_avg": 0.697,
+    "rolling_avg": 0.724,
     "all_time_low": 0.643
   }
 }
