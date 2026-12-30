@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test Telegram alert with current prices"
+        required: false
+        default: "false"
+        type: string
 
 permissions:
   contents: write
@@ -27,6 +33,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_ALERT: ${{ inputs.test_alert }}
         run: python3 scripts/tracker.py watchlist.json history.json
 
       - name: Rebuild dashboard with latest deals
