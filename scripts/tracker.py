@@ -103,13 +103,22 @@ def size_bucket_label(weight_kg: float | None, servings: int | None) -> str:
     return w_lbl
 
 
-def extract_variants(soup: BeautifulSoup, serving_size_g: float | None) -> list[dict]:
+def extract_variants(
+    soup: BeautifulSoup,
+    serving_size_g: float | None,
+    exclude_substrings: list[str] | None = None,
+    include_substrings: list[str] | None = None,
+    max_weight_kg: float | None = None,
+) -> list[dict]:
     """Extract all in-stock pack-size variants from Schema.org ProductGroup JSON-LD."""
     raw_variants = []
     for block in extract_json_ld_blocks(soup):
         for node in iter_ld_nodes(block):
             if node.get("@type") == "ProductGroup" and isinstance(node.get("hasVariant"), list):
                 raw_variants.extend(node["hasVariant"])
+
+    excludes = [s.lower() for s in (exclude_substrings or [])]
+    includes = [s.lower() for s in (include_substrings or [])]
 
     # Group by canonical pack bucket (servings if available, else rounded weight)
     by_bucket: dict[str, dict] = {}
@@ -129,7 +138,15 @@ def extract_variants(soup: BeautifulSoup, serving_size_g: float | None) -> list[
             continue
 
         name = re.sub(r"\s+", " ", str(v.get("name", ""))).strip()
+        name_low = name.lower()
+        if excludes and any(ex in name_low for ex in excludes):
+            continue
+        if includes and not any(inc in name_low for inc in includes):
+            continue
+
         weight_kg = parse_weight_kg(v, name)
+        if max_weight_kg is not None and weight_kg is not None and weight_kg > max_weight_kg:
+            continue
         servings = parse_servings(name, weight_kg, serving_size_g)
         if weight_kg is None and servings is None:
             continue
@@ -257,7 +274,13 @@ def main() -> None:
             soup = BeautifulSoup(resp.text, "lxml")
 
             if mode == "variants":
-                tiers = extract_variants(soup, item.get("serving_size_g"))
+                tiers = extract_variants(
+                    soup,
+                    item.get("serving_size_g"),
+                    exclude_substrings=item.get("exclude_substrings"),
+                    include_substrings=item.get("include_substrings"),
+                    max_weight_kg=item.get("max_weight_kg"),
+                )
                 if not tiers:
                     raise ValueError("No in-stock variants found in JSON-LD")
 
