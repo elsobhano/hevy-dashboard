@@ -98,7 +98,104 @@ def parse_iso(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
-def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str, int]]) -> str:
+def build_deals_html(history_path: Path) -> str:
+    if not history_path.exists():
+        return ""
+    try:
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    if not history:
+        return ""
+
+    cards = ""
+    for item_id, h in history.items():
+        name = html.escape(str(h.get("name", item_id)))
+        url = html.escape(str(h.get("url", "#")))
+        curr = html.escape(str(h.get("currency", "£")))
+        status = h.get("last_status", "pending")
+        checked = str(h.get("last_checked", ""))[:16].replace("T", " ")
+
+        if status != "ok":
+            err = html.escape(str(h.get("last_error") or "Unable to fetch price"))
+            cards += f"""
+            <div class="card">
+              <div class="card-head">
+                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                <span class="badge" style="color:#f87171;">⚠️ Check Failed</span>
+              </div>
+              <div class="muted">{err}</div>
+            </div>"""
+            continue
+
+        unit_lbl = html.escape(str(h.get("unit_label") or "unit"))
+        cur_unit = h.get("current_unit_price")
+        target = h.get("target_price")
+        avg_val = h.get("rolling_avg")
+        low_val = h.get("all_time_low")
+        is_deal = (target is not None and cur_unit is not None and cur_unit <= target) or (
+            h.get("mode") == "single" and target is not None and h.get("current_price", 999999) <= target
+        )
+        badge_style = "color:#22c55e;border-color:#22c55e;" if is_deal else ""
+        badge_text = "🔥 DEAL ALERT!" if is_deal else f"Target: {curr}{target:.2f}/{unit_lbl}" if target else "Tracking"
+
+        if h.get("mode") == "variants":
+            best = h.get("best_variant") or {}
+            rows_html = ""
+            for v in h.get("variants", []):
+                is_best = v.get("label") == best.get("label") and v.get("price") == best.get("price")
+                row_style = ' style="background:rgba(34,197,94,0.12);"' if is_best else ""
+                star = "🏆 " if is_best else ""
+                pps = f"{curr}{v['price_per_serving']:.2f}" if v.get("price_per_serving") else "—"
+                ppk = f"{curr}{v['price_per_kg']:.2f}" if v.get("price_per_kg") else "—"
+                rows_html += (
+                    f"<tr{row_style}>"
+                    f"<td>{star}{html.escape(str(v.get('label', '')))}</td>"
+                    f"<td><strong>{curr}{v['price']:.2f}</strong></td>"
+                    f"<td style='color:var(--accent);font-weight:600;'>{pps}</td>"
+                    f"<td>{ppk}</td>"
+                    f"</tr>"
+                )
+            cards += f"""
+            <div class="card">
+              <div class="card-head">
+                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                <span class="badge" style="{badge_style}">{badge_text}</span>
+              </div>
+              <div class="muted" style="margin-bottom:10px;">
+                Best: <strong style="color:var(--green);">{curr}{cur_unit:.2f}/{unit_lbl}</strong> ·
+                30d Avg: {curr}{avg_val:.2f}/{unit_lbl} ·
+                Low: {curr}{low_val:.2f}/{unit_lbl} ·
+                Checked {checked} UTC
+              </div>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Pack Size</th><th>Price</th><th>{curr}/Serving</th><th>{curr}/kg</th></tr></thead>
+                  <tbody>{rows_html}</tbody>
+                </table>
+              </div>
+            </div>"""
+        else:
+            cp = h.get("current_price", 0)
+            unit_str = f" ({curr}{cur_unit:.2f}/{unit_lbl})" if cur_unit else ""
+            cards += f"""
+            <div class="card">
+              <div class="card-head">
+                <h3><a href="{url}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">{name} ↗</a></h3>
+                <span class="badge" style="{badge_style}">{badge_text}</span>
+              </div>
+              <div class="kpi-val" style="color:var(--accent);font-size:1.35rem;">{curr}{cp:.2f}<span class="muted">{unit_str}</span></div>
+              <div class="muted" style="margin-top:6px;">30d Avg: {curr}{avg_val:.2f} · Low: {curr}{low_val:.2f} · Checked {checked} UTC</div>
+            </div>"""
+
+    return f"""
+  <h2>🛒 UK Deals &amp; Pack-Size Value Tracker</h2>
+  <section class="grid-2">
+    {cards}
+  </section>"""
+
+
+def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str, int]], deals_html: str = "") -> str:
     now = datetime.now(timezone.utc)
     six_weeks_ago = now - timedelta(days=42)
 
@@ -314,6 +411,7 @@ def build_html(workouts: list[dict], routines: list[dict], steps: list[tuple[str
       <div class="goal-item"><strong>Glutes &amp; Upper Back</strong>Hip Thrust on Lower 2 + Chest Supported Incline Row on Upper 1</div>
     </div>
   </section>
+  {deals_html}
 
   <h2>Your 5-Day Split ({len(routines)} Routines)</h2>
   <section class="grid-routines">
@@ -340,8 +438,9 @@ def main() -> None:
 
     steps = fetch_steps(gist_id, gist_token)
     workouts, routines = fetch_hevy(hevy_key)
+    deals_html = build_deals_html(Path("history.json"))
 
-    Path("index.html").write_text(build_html(workouts, routines, steps), encoding="utf-8")
+    Path("index.html").write_text(build_html(workouts, routines, steps, deals_html), encoding="utf-8")
     print(f"Generated index.html ({len(steps)} step days, {len(workouts)} recent workouts, {len(routines)} routines)")
 
 
