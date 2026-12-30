@@ -220,8 +220,11 @@ def send_telegram_alert(html_msg: str) -> bool:
 
 
 def main() -> None:
-    watchlist_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("watchlist.json")
-    history_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("history.json")
+    args = [a for a in sys.argv[1:] if a != "--test-alert"]
+    test_alert = "--test-alert" in sys.argv[1:] or os.environ.get("TEST_ALERT", "").lower() == "true"
+
+    watchlist_path = Path(args[0]) if len(args) > 0 else Path("watchlist.json")
+    history_path = Path(args[1]) if len(args) > 1 else Path("history.json")
 
     watchlist = json.loads(watchlist_path.read_text(encoding="utf-8"))
     history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
@@ -385,6 +388,25 @@ def main() -> None:
 
     history_path.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Saved price history to {history_path}")
+
+    if test_alert:
+        lines = []
+        for h in history.values():
+            if h.get("last_status") == "ok" and h.get("best_variant"):
+                b = h["best_variant"]
+                c = h.get("currency", "£")
+                lines.append(
+                    f"• <b>{h['name']}</b>: best <b>{c}{h['current_unit_price']:.2f}/{h.get('unit_label', 'srv')}</b> "
+                    f"({b['label']} @ {c}{b['price']:.2f}, target {c}{h.get('target_price', 0):.2f})"
+                )
+        msg = (
+            "✅ <b>UK Deals Tracker — Test Alert</b>\n"
+            "Your Telegram bot is connected! Current best values:\n\n"
+            + "\n".join(lines)
+            + "\n\n<a href=\"https://elsobhano.github.io/hevy-dashboard/\">Open Dashboard</a>"
+        )
+        ok = send_telegram_alert(msg)
+        print(f"Test Telegram alert sent: {ok}")
 
 
 if __name__ == "__main__":
