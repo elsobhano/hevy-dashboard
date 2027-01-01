@@ -438,35 +438,48 @@ def main() -> None:
                 entry["last_error"] = None
 
                 samples = entry.setdefault("samples", [])
+                prev_low = min((s["price"] for s in samples), default=None)
                 samples.append({"ts": now_iso, "price": price})
                 entry["samples"] = samples[-MAX_SAMPLES:]
 
                 vals = [s["price"] for s in entry["samples"]]
                 avg_val = round(sum(vals) / len(vals), 2)
                 low_val = round(min(vals), 2)
+                pct_vs_avg = round(((price - avg_val) / avg_val) * 100, 1) if avg_val > 0 else 0.0
                 entry["rolling_avg"] = avg_val
                 entry["all_time_low"] = low_val
+                entry["pct_vs_avg"] = pct_vs_avg
+                drop_pct = item.get("alert_drop_pct")
 
                 print(f"[OK] {name}: {currency}{price:.2f} (via {source})")
 
-                if target is not None:
-                    if price <= target:
-                        prev_alert = entry.get("alerted_price")
-                        if prev_alert is None or price < prev_alert:
-                            unit_line = (
-                                f"Unit: {currency}{unit_price:.2f}/{unit_label}\n" if unit_price and unit_label else ""
-                            )
-                            msg = (
-                                f"🔥 <b>DEAL ALERT: {name}</b>\n"
-                                f"Now: <b>{currency}{price:.2f}</b> (Target: {currency}{target:.2f})\n"
-                                f"{unit_line}"
-                                f"30d Avg: {currency}{avg_val:.2f} | Low: {currency}{low_val:.2f}\n"
-                                f"<a href=\"{url}\">Open Store Page</a>"
-                            )
-                            if send_telegram_alert(msg):
-                                entry["alerted_price"] = price
-                    else:
-                        entry["alerted_price"] = None
+                reasons = []
+                if target is not None and price <= target:
+                    reasons.append(f"🎯 Below target ({currency}{target:.2f})")
+                if len(vals) >= 6 and drop_pct and avg_val > 0 and price <= avg_val * (1 - drop_pct / 100.0):
+                    reasons.append(f"📉 {abs(pct_vs_avg):.1f}% below 30d avg")
+                if len(vals) >= 6 and prev_low is not None and price < prev_low:
+                    reasons.append(f"🏷️ New 30d low (was {currency}{prev_low:.2f})")
+
+                if reasons:
+                    prev_alert = entry.get("alerted_price")
+                    if prev_alert is None or price < prev_alert:
+                        unit_line = (
+                            f"Unit: {currency}{unit_price:.2f}/{unit_label}\n" if unit_price and unit_label else ""
+                        )
+                        msg = (
+                            f"🔥 <b>DEAL ALERT: {name}</b>\n"
+                            f"{' · '.join(reasons)}\n"
+                            f"Now: <b>{currency}{price:.2f}</b>\n"
+                            f"{unit_line}"
+                            f"30d Avg: {currency}{avg_val:.2f} | Low: {currency}{low_val:.2f}\n\n"
+                            f"<a href=\"{url}\">Open Store Page</a> · "
+                            f"<a href=\"https://elsobhano.github.io/hevy-dashboard/deals.html\">Deals Dashboard</a>"
+                        )
+                        if send_telegram_alert(msg):
+                            entry["alerted_price"] = price
+                else:
+                    entry["alerted_price"] = None
 
         except Exception as exc:
             entry["last_checked"] = now_iso
@@ -480,13 +493,19 @@ def main() -> None:
     if test_alert:
         lines = []
         for h in history.values():
-            if h.get("last_status") == "ok" and h.get("best_variant"):
+            if h.get("last_status") != "ok":
+                continue
+            c = h.get("currency", "£")
+            if h.get("best_variant"):
                 b = h["best_variant"]
-                c = h.get("currency", "£")
                 lines.append(
                     f"• <b>{h['name']}</b>: best <b>{c}{h['current_unit_price']:.2f}/{h.get('unit_label', 'srv')}</b> "
                     f"({b['label']} @ {c}{b['price']:.2f}, target {c}{h.get('target_price', 0):.2f})"
                 )
+            elif h.get("current_price") is not None:
+                tgt = h.get("target_price")
+                tgt_str = f", target {c}{tgt:.2f}" if tgt is not None else ""
+                lines.append(f"• <b>{h['name']}</b>: <b>{c}{h['current_price']:.2f}</b>{tgt_str}")
         msg = (
             "✅ <b>UK Deals Tracker — Test Alert</b>\n"
             "Your Telegram bot is connected! Current best values:\n\n"
