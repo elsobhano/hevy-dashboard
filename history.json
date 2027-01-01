@@ -63,6 +63,11 @@
         "ts": "2027-01-01T06:54:10Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-01T16:42:08Z",
+        "price": 0.678,
+        "pack_price": 60.99
       }
     ],
     "alerted_price": null,
@@ -101,60 +106,46 @@
         "sample_name": "Impact Whey Protein + Collagen 750g -Â 30servings Vanilla"
       },
       {
-        "label": "2.25 kg (90 srv)",
-        "weight_kg": 2.25,
+        "label": "2.07 kg (90 srv)",
+        "weight_kg": 2.07,
         "servings": 90,
         "price": 60.99,
         "price_per_serving": 0.6777,
-        "price_per_kg": 27.11,
-        "flavour": "Chocolate",
+        "price_per_kg": 29.46,
+        "flavour": "Unflavoured",
         "flavours_at_price": [
-          "Chocolate",
           "Unflavoured",
           "Cookies and Cream"
         ],
-        "sku": "17764388",
-        "sample_name": "Impact Whey Protein + Collagen 2.25kg - 90servings Chocolate"
-      },
-      {
-        "label": "3.75 kg (150 srv)",
-        "weight_kg": 3.75,
-        "servings": 150,
-        "price": 96.49,
-        "price_per_serving": 0.6433,
-        "price_per_kg": 25.73,
-        "flavour": "Chocolate",
-        "flavours_at_price": [
-          "Chocolate"
-        ],
-        "sku": "17737112",
-        "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
+        "sku": "17764391",
+        "sample_name": "Impact Whey Protein + Collagen 2.07kg - 90servings Unflavoured"
       }
     ],
     "best_variant": {
-      "label": "3.75 kg (150 srv)",
-      "weight_kg": 3.75,
-      "servings": 150,
-      "price": 96.49,
-      "price_per_serving": 0.6433,
-      "price_per_kg": 25.73,
-      "flavour": "Chocolate",
+      "label": "2.07 kg (90 srv)",
+      "weight_kg": 2.07,
+      "servings": 90,
+      "price": 60.99,
+      "price_per_serving": 0.6777,
+      "price_per_kg": 29.46,
+      "flavour": "Unflavoured",
       "flavours_at_price": [
-        "Chocolate"
+        "Unflavoured",
+        "Cookies and Cream"
       ],
-      "sku": "17737112",
-      "sample_name": "Impact Whey Protein + Collagen 3750g - 150servings Chocolate"
+      "sku": "17764391",
+      "sample_name": "Impact Whey Protein + Collagen 2.07kg - 90servings Unflavoured"
     },
-    "current_price": 96.49,
-    "current_unit_price": 0.643,
+    "current_price": 60.99,
+    "current_unit_price": 0.678,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2027-01-01T06:54:10Z",
+    "last_checked": "2027-01-01T16:42:08Z",
     "last_error": null,
-    "rolling_avg": 0.643,
+    "rolling_avg": 0.646,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17772788-1855352349423338.jpg&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 0.0
+    "pct_vs_avg": 4.9
   },
   "myprotein-impact-whey": {
     "name": "Myprotein Impact Whey Protein Powder",
@@ -218,6 +209,11 @@
       },
       {
         "ts": "2027-01-01T06:54:10Z",
+        "price": 0.804,
+        "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-01T16:42:08Z",
         "price": 0.804,
         "pack_price": 96.49
       }
@@ -357,11 +353,11 @@
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2027-01-01T06:54:10Z",
+    "last_checked": "2027-01-01T16:42:08Z",
     "last_error": null,
-    "rolling_avg": 0.777,
+    "rolling_avg": 0.779,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 3.5
+    "pct_vs_avg": 3.2
   }
 }
