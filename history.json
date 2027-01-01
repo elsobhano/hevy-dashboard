@@ -58,6 +58,11 @@
         "ts": "2026-12-31T21:52:26Z",
         "price": 0.643,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-01T06:54:10Z",
+        "price": 0.643,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -144,7 +149,7 @@
     "current_unit_price": 0.643,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2026-12-31T21:52:26Z",
+    "last_checked": "2027-01-01T06:54:10Z",
     "last_error": null,
     "rolling_avg": 0.643,
     "all_time_low": 0.643,
@@ -208,6 +213,11 @@
       },
       {
         "ts": "2026-12-31T21:52:26Z",
+        "price": 0.804,
+        "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-01T06:54:10Z",
         "price": 0.804,
         "pack_price": 96.49
       }
@@ -347,11 +357,11 @@
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2026-12-31T21:52:26Z",
+    "last_checked": "2027-01-01T06:54:10Z",
     "last_error": null,
-    "rolling_avg": 0.775,
+    "rolling_avg": 0.777,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 3.8
+    "pct_vs_avg": 3.5
   }
 }
