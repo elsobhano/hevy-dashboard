@@ -98,10 +98,11 @@ def parse_iso(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
-def build_sparkline_svg(samples: list[dict], curr: str, unit_lbl: str) -> str:
+def build_sparkline_svg(samples: list[dict], curr: str, unit_lbl: str | None = None) -> str:
     vals = [float(s["price"]) for s in samples if isinstance(s, dict) and s.get("price") is not None]
     if not vals:
         return ""
+    suffix = f"/{unit_lbl}" if unit_lbl else ""
     w, h, pad = 260, 46, 6
     lo, hi = min(vals), max(vals)
     span = (hi - lo) if hi > lo else 1.0
@@ -126,9 +127,9 @@ def build_sparkline_svg(samples: list[dict], curr: str, unit_lbl: str) -> str:
         <circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="#22c55e" />
       </svg>
       <div class="spark-meta">
-        <span>Low: {curr}{lo:.2f}/{unit_lbl}</span>
+        <span>Low: {curr}{lo:.2f}{suffix}</span>
         <span>{len(vals)} checks</span>
-        <span>High: {curr}{hi:.2f}/{unit_lbl}</span>
+        <span>High: {curr}{hi:.2f}{suffix}</span>
       </div>
     </div>"""
 
@@ -173,7 +174,8 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
             </div>"""
             continue
 
-        unit_lbl = html.escape(str(h.get("unit_label") or "unit"))
+        raw_unit_lbl = h.get("unit_label")
+        unit_lbl = html.escape(str(raw_unit_lbl or "unit"))
         cur_unit = h.get("current_unit_price")
         target = h.get("target_price")
         avg_val = h.get("rolling_avg")
@@ -186,7 +188,8 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
         if is_deal:
             active_deals += 1
         badge_style = "color:#22c55e;border-color:#22c55e;" if is_deal else ""
-        badge_text = "🔥 DEAL ALERT!" if is_deal else f"Target: {curr}{target:.2f}/{unit_lbl}" if target else "Tracking"
+        target_suffix = f"/{unit_lbl}" if (h.get("mode") == "variants" or raw_unit_lbl) else ""
+        badge_text = "🔥 DEAL ALERT!" if is_deal else f"Target: {curr}{target:.2f}{target_suffix}" if target else "Tracking"
 
         if h.get("mode") == "variants":
             best = h.get("best_variant") or {}
@@ -248,15 +251,19 @@ def build_deals_page(history_path: Path) -> tuple[str, int]:
             </div>"""
         else:
             cp = h.get("current_price", 0)
-            unit_str = f" ({curr}{cur_unit:.2f}/{unit_lbl})" if cur_unit else ""
+            unit_str = f" ({curr}{cur_unit:.2f}/{unit_lbl})" if cur_unit and raw_unit_lbl else ""
+            spark_html = build_sparkline_svg(h.get("samples", []), curr, None)
+            pct_avg = h.get("pct_vs_avg")
+            pct_str = f" ({pct_avg:+.1f}% vs avg)" if isinstance(pct_avg, (int, float)) and pct_avg != 0 else ""
             cards += f"""
             <div class="card" style="margin-bottom:16px;">
               <div class="card-head">
                 {title_html}
                 <span class="badge" style="{badge_style}">{badge_text}</span>
               </div>
-              <div class="kpi-val" style="color:var(--accent);font-size:1.35rem;">{curr}{cp:.2f}<span class="muted">{unit_str}</span></div>
-              <div class="muted" style="margin-top:6px;">30d Avg: {curr}{avg_val:.2f} · Tracked Low: {curr}{low_val:.2f} · Checked {checked} UTC</div>
+              <div class="kpi-val" style="color:var(--accent);font-size:1.35rem;margin-bottom:6px;">{curr}{cp:.2f}<span class="muted">{unit_str}</span></div>
+              <div class="muted" style="margin-bottom:8px;">30d Avg: {curr}{avg_val:.2f}{pct_str} · Tracked Low: {curr}{low_val:.2f} · Checked {checked} UTC</div>
+              {spark_html}
             </div>"""
 
     if not cards:
