@@ -73,6 +73,11 @@
         "ts": "2027-01-01T21:16:04Z",
         "price": 0.678,
         "pack_price": 60.99
+      },
+      {
+        "ts": "2027-01-02T01:13:38Z",
+        "price": 0.678,
+        "pack_price": 60.99
       }
     ],
     "alerted_price": null,
@@ -89,8 +94,7 @@
         "flavour": "Unflavoured",
         "flavours_at_price": [
           "Unflavoured",
-          "Chocolate",
-          "Strawberry Cream"
+          "Chocolate"
         ],
         "sku": "17725539",
         "sample_name": "Impact Whey Protein + Collagen 345g -Â 15servings Unflavoured"
@@ -145,12 +149,12 @@
     "current_unit_price": 0.678,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2027-01-01T21:16:04Z",
+    "last_checked": "2027-01-02T01:13:38Z",
     "last_error": null,
-    "rolling_avg": 0.648,
+    "rolling_avg": 0.65,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17772788-1855352349423338.jpg&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 4.6
+    "pct_vs_avg": 4.3
   },
   "myprotein-impact-whey": {
     "name": "Myprotein Impact Whey Protein Powder",
@@ -226,6 +230,11 @@
         "ts": "2027-01-01T21:16:04Z",
         "price": 0.804,
         "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-02T01:13:38Z",
+        "price": 0.804,
+        "pack_price": 96.49
       }
     ],
     "alerted_price": null,
@@ -260,8 +269,7 @@
           "Yoghurt",
           "Matcha latte - original",
           "Blueberry",
-          "Natural Banana",
-          "Natural Strawberry"
+          "Natural Banana"
         ],
         "sku": "17712132",
         "sample_name": "Impact Whey Protein Powder 840g - 30servings Milk Tea"
@@ -363,12 +371,12 @@
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2027-01-01T21:16:04Z",
+    "last_checked": "2027-01-02T01:13:38Z",
     "last_error": null,
-    "rolling_avg": 0.781,
+    "rolling_avg": 0.783,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 3.0
+    "pct_vs_avg": 2.7
   },
   "psn-red-dead-redemption-2": {
     "name": "Red Dead Redemption 2 (PS4/PS5)",
@@ -377,6 +385,10 @@
     "samples": [
       {
         "ts": "2027-01-01T21:16:04Z",
+        "price": 14.99
+      },
+      {
+        "ts": "2027-01-02T01:13:38Z",
         "price": 14.99
       }
     ],
@@ -389,7 +401,7 @@
     "unit_label": null,
     "target_price": 15.0,
     "extract_source": "json_ld",
-    "last_checked": "2027-01-01T21:16:04Z",
+    "last_checked": "2027-01-02T01:13:38Z",
     "last_error": null,
     "rolling_avg": 14.99,
     "all_time_low": 14.99,
