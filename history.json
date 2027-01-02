@@ -78,6 +78,11 @@
         "ts": "2027-01-02T01:13:38Z",
         "price": 0.678,
         "pack_price": 60.99
+      },
+      {
+        "ts": "2027-01-02T11:29:35Z",
+        "price": 0.678,
+        "pack_price": 60.99
       }
     ],
     "alerted_price": null,
@@ -149,12 +154,12 @@
     "current_unit_price": 0.678,
     "unit_label": "serving",
     "target_price": 0.55,
-    "last_checked": "2027-01-02T01:13:38Z",
+    "last_checked": "2027-01-02T11:29:35Z",
     "last_error": null,
-    "rolling_avg": 0.65,
+    "rolling_avg": 0.652,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17772788-1855352349423338.jpg&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 4.3
+    "pct_vs_avg": 3.9
   },
   "myprotein-impact-whey": {
     "name": "Myprotein Impact Whey Protein Powder",
@@ -233,6 +238,11 @@
       },
       {
         "ts": "2027-01-02T01:13:38Z",
+        "price": 0.804,
+        "pack_price": 96.49
+      },
+      {
+        "ts": "2027-01-02T11:29:35Z",
         "price": 0.804,
         "pack_price": 96.49
       }
@@ -343,8 +353,7 @@
         "flavours_at_price": [
           "White Coconut Truffle (Milkshake)",
           "White Chocolate Swirl (Milkshake)",
-          "Vanilla Ice Cream (Milkshake)",
-          "Chocolate (Milkshake)"
+          "Vanilla Ice Cream (Milkshake)"
         ],
         "sku": "17927954",
         "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
@@ -361,8 +370,7 @@
       "flavours_at_price": [
         "White Coconut Truffle (Milkshake)",
         "White Chocolate Swirl (Milkshake)",
-        "Vanilla Ice Cream (Milkshake)",
-        "Chocolate (Milkshake)"
+        "Vanilla Ice Cream (Milkshake)"
       ],
       "sku": "17927954",
       "sample_name": "Impact Whey Protein Powder 3600g - 120servings White Coconut Truffle (Milkshake)"
@@ -371,12 +379,12 @@
     "current_unit_price": 0.804,
     "unit_label": "serving",
     "target_price": 0.65,
-    "last_checked": "2027-01-02T01:13:38Z",
+    "last_checked": "2027-01-02T11:29:35Z",
     "last_error": null,
-    "rolling_avg": 0.783,
+    "rolling_avg": 0.784,
     "all_time_low": 0.643,
     "image_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/17712277-1795347408134393.png&format=webp&width=1500&height=1500&fit=cover",
-    "pct_vs_avg": 2.7
+    "pct_vs_avg": 2.6
   },
   "psn-red-dead-redemption-2": {
     "name": "Red Dead Redemption 2 (PS4/PS5)",
@@ -390,6 +398,10 @@
       {
         "ts": "2027-01-02T01:13:38Z",
         "price": 14.99
+      },
+      {
+        "ts": "2027-01-02T11:29:35Z",
+        "price": 14.99
       }
     ],
     "alerted_price": 14.99,
@@ -401,7 +413,7 @@
     "unit_label": null,
     "target_price": 15.0,
     "extract_source": "json_ld",
-    "last_checked": "2027-01-02T01:13:38Z",
+    "last_checked": "2027-01-02T11:29:35Z",
     "last_error": null,
     "rolling_avg": 14.99,
     "all_time_low": 14.99,
